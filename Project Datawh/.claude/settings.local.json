@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp /Users/pawarits/.claude/plans/claude-go-to-prancy-spring-of-6516db30-2aa8-4800-8323-e26709bc1b14.md \"/Users/pawarits/Downloads/Project Datawh/ROADMAP.md\")",
+      "Read(//Users/pawarits/hop/default/**)",
+      "Read(//Users/pawarits/hop/default/metadata/**)",
+      "Read(//Users/pawarits/hop/default/metadata/rdbms/**)"
+    ]
+  }
+}
