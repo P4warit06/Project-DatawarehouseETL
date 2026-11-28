@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>dim_product</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Load dim_product from coffee_src.products joined with product_categories (SCD Type 1)</description>
+    <extended_description/>
+    <pipeline_version/>
+    <pipeline_type>Normal</pipeline_type>
+    <parameters/>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/28 19:52:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/28 19:52:00.000</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads/>
+  <order>
+    <hop>
+      <from>Read products + categories</from>
+      <to>Upsert dim_product</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Read products + categories</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_src</connection>
+    <sql>SELECT
+  p.product_id,
+  p.product_name,
+  p.temperature,
+  c.category_name,
+  p.unit_price,
+  p.unit_cost
+FROM products p
+INNER JOIN product_categories c ON p.category_id = c.category_id;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <attributes/>
+    <GUI>
+      <xloc>144</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Upsert dim_product</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_dw</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema/>
+      <table>dim_product</table>
+      <key>
+        <name>product_id</name>
+        <field>product_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>product_id</name>
+        <rename>product_id</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>product_name</name>
+        <rename>product_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>temperature</name>
+        <rename>temperature</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>category_name</name>
+        <rename>category_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>unit_price</name>
+        <rename>unit_price</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>unit_cost</name>
+        <rename>unit_cost</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <GUI>
+      <xloc>384</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling/>
+  <attributes/>
+</pipeline>

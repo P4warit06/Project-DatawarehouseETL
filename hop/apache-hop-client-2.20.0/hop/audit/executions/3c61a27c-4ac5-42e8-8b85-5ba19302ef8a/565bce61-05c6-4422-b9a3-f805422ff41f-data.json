@@ -1,0 +1,28 @@
+{
+  "executionType" : "Action",
+  "dataSetMeta" : {
+    "setKey" : "565bce61-05c6-4422-b9a3-f805422ff41f",
+    "logChannelId" : "565bce61-05c6-4422-b9a3-f805422ff41f",
+    "name" : "Start",
+    "fieldName" : null,
+    "sampleDescription" : null,
+    "copyNr" : "0",
+    "description" : "action"
+  },
+  "finished" : true,
+  "collectionDate" : 1795871240580,
+  "parentId" : "3c61a27c-4ac5-42e8-8b85-5ba19302ef8a",
+  "ownerId" : "565bce61-05c6-4422-b9a3-f805422ff41f",
+  "setMetaData" : {
+    "result" : {
+      "setKey" : "result",
+      "logChannelId" : "565bce61-05c6-4422-b9a3-f805422ff41f",
+      "name" : "Start",
+      "fieldName" : null,
+      "sampleDescription" : null,
+      "copyNr" : "0",
+      "description" : "Result details of action"
+    }
+  },
+  "rowsBinaryGzipBase64Encoded" : "H4sIAAAAAAAA/2NgYGBkYCtKLS7NKWFgYGCCYhBgzk6t/I8FAKUY9UCEDkjxocVQ5QysqXm67k6MDAxIAvHuTkAGj2NxZqK+U2JeenZ+NgOSFaxliTmlqTSyhBlEsEO8Zg9is5QUlaaCGGypRUX5RcUgJqMBiOQoLskvKEhNAStjTUvMKU4FAJfWSHAZAQAA"
+}

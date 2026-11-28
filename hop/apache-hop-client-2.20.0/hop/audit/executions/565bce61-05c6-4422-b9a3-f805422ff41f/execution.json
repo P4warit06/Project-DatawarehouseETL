@@ -1,0 +1,15 @@
+{
+  "name" : "Start",
+  "filename" : null,
+  "id" : "565bce61-05c6-4422-b9a3-f805422ff41f",
+  "parentId" : "3c61a27c-4ac5-42e8-8b85-5ba19302ef8a",
+  "executionType" : "Action",
+  "executorXml" : null,
+  "metadataJson" : null,
+  "runConfigurationName" : null,
+  "logLevel" : "BASIC",
+  "environmentDetails" : { },
+  "registrationDate" : 1795871240569,
+  "executionStartDate" : 1795871240569,
+  "copyNr" : null
+}

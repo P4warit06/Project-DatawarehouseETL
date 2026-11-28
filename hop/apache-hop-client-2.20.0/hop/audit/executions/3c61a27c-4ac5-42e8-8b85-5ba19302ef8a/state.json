@@ -1,0 +1,17 @@
+{
+  "executionType" : "Workflow",
+  "parentId" : null,
+  "id" : "3c61a27c-4ac5-42e8-8b85-5ba19302ef8a",
+  "name" : "load_coffee_dw",
+  "copyNr" : null,
+  "loggingText" : "2569/11/28 20:07:20 - load_coffee_dw - Start of workflow execution\r\n2569/11/28 20:07:20 - load_coffee_dw - Starting action [Start]\r\n2569/11/28 20:07:20 - load_coffee_dw - Finished action [Start] (result=[true])\r\n2569/11/28 20:07:20 - load_coffee_dw - Starting action [dim_date.hpl]\r\n2569/11/28 20:07:20 - dim_date.hpl - Using run configuration [local]\r\n2569/11/28 20:07:20 - dim_date - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'\r\n2569/11/28 20:07:20 - dim_date - Execution started for pipeline [dim_date]\r\n2569/11/28 20:07:22 - Upsert dim_date.0 - ERROR: An error occurred during initialization, processing will be stopped: \r\n2569/11/28 20:07:22 - Upsert dim_date.0 - Error occurred while trying to connect to the database\r\n2569/11/28 20:07:22 - Upsert dim_date.0 - \r\n2569/11/28 20:07:22 - Upsert dim_date.0 - Error connecting to database: (using class com.mysql.cj.jdbc.Driver)\r\n2569/11/28 20:07:22 - Upsert dim_date.0 - Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.\r\n2569/11/28 20:07:22 - dim_date - ERROR: Transform [Upsert dim_date.0] failed to initialize!\r\n2569/11/28 20:07:22 - dim_date - ERROR: The pipeline could not be prepared for execution: \r\n2569/11/28 20:07:22 - dim_date - We failed to initialize at least one transform.  Execution can not begin!\r\n2569/11/28 20:07:22 - dim_date - \r\n2569/11/28 20:07:22 - dim_date - \r\n2569/11/28 20:07:22 - dim_date - org.apache.hop.core.exception.HopException: \r\n2569/11/28 20:07:22 - dim_date - We failed to initialize at least one transform.  Execution can not begin!\r\n2569/11/28 20:07:22 - dim_date - \r\n2569/11/28 20:07:22 - dim_date - \r\n2569/11/28 20:07:22 - dim_date - \tat org.apache.hop.pipeline.Pipeline.prepareExecutionInternal(Pipeline.java:1285)\r\n2569/11/28 20:07:22 - dim_date - \tat org.apache.hop.pipeline.Pipeline.prepareExecution(Pipeline.java:597)\r\n2569/11/28 20:07:22 - dim_date -",
+  "lastLogLineNr" : 20,
+  "metrics" : [ ],
+  "statusDescription" : "Finished (with errors)",
+  "updateTime" : 1795871242782,
+  "childIds" : [ "565bce61-05c6-4422-b9a3-f805422ff41f", "b071fe6a-9f18-4a33-801c-e985c555644f" ],
+  "details" : { },
+  "failed" : true,
+  "executionEndDate" : 1795871242781,
+  "containerId" : null
+}

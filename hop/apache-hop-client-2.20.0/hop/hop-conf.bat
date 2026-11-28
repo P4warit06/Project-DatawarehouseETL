@@ -21,6 +21,10 @@ setlocal
 REM switch to script directory
 cd /D %~dp0
 
+REM Local JDK fallback: lets Hop start when this IDE has not yet inherited the
+REM system PATH updated by the Eclipse Temurin installer.
+if "%HOP_JAVA_HOME%"=="" if exist "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe" set "HOP_JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot"
+
 REM Optional user-level env written by `hop setup` (does not override already-set variables)
 if exist "%USERPROFILE%\.hop\hop-env.cmd" call "%USERPROFILE%\.hop\hop-env.cmd"
 

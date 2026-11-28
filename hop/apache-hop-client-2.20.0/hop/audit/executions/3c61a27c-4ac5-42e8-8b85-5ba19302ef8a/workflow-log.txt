@@ -1,0 +1,58 @@
+2569/11/28 20:07:20 - load_coffee_dw - Start of workflow execution
+2569/11/28 20:07:20 - load_coffee_dw - Starting action [Start]
+2569/11/28 20:07:20 - load_coffee_dw - Finished action [Start] (result=[true])
+2569/11/28 20:07:20 - load_coffee_dw - Starting action [dim_date.hpl]
+2569/11/28 20:07:20 - dim_date.hpl - Using run configuration [local]
+2569/11/28 20:07:20 - dim_date - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2569/11/28 20:07:20 - dim_date - Execution started for pipeline [dim_date]
+2569/11/28 20:07:22 - Upsert dim_date.0 - ERROR: An error occurred during initialization, processing will be stopped: 
+2569/11/28 20:07:22 - Upsert dim_date.0 - Error occurred while trying to connect to the database
+2569/11/28 20:07:22 - Upsert dim_date.0 - 
+2569/11/28 20:07:22 - Upsert dim_date.0 - Error connecting to database: (using class com.mysql.cj.jdbc.Driver)
+2569/11/28 20:07:22 - Upsert dim_date.0 - Communications link failure
+
+The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.
+2569/11/28 20:07:22 - dim_date - ERROR: Transform [Upsert dim_date.0] failed to initialize!
+2569/11/28 20:07:22 - dim_date - ERROR: The pipeline could not be prepared for execution: 
+2569/11/28 20:07:22 - dim_date - We failed to initialize at least one transform.  Execution can not begin!
+2569/11/28 20:07:22 - dim_date - 
+2569/11/28 20:07:22 - dim_date - 
+2569/11/28 20:07:22 - dim_date - org.apache.hop.core.exception.HopException: 
+2569/11/28 20:07:22 - dim_date - We failed to initialize at least one transform.  Execution can not begin!
+2569/11/28 20:07:22 - dim_date - 
+2569/11/28 20:07:22 - dim_date - 
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.pipeline.Pipeline.prepareExecutionInternal(Pipeline.java:1285)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.pipeline.Pipeline.prepareExecution(Pipeline.java:597)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.pipeline.engines.local.LocalPipelineEngine.prepareExecution(LocalPipelineEngine.java:327)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.pipeline.Pipeline.execute(Pipeline.java:571)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.workflow.actions.pipeline.ActionPipeline.execute(ActionPipeline.java:591)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.workflow.Workflow.executeFromStart(Workflow.java:858)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.workflow.Workflow.executeFromStart(Workflow.java:1037)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.workflow.Workflow.executeFromStart(Workflow.java:544)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.workflow.Workflow.startExecution(Workflow.java:343)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.workflow.engines.local.LocalWorkflowEngine.startExecution(LocalWorkflowEngine.java:265)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.run.HopRunBase.runWorkflow(HopRunBase.java:473)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.run.HopRunBase.runWorkflow(HopRunBase.java:405)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.run.HopRunBase.run(HopRunBase.java:230)
+2569/11/28 20:07:22 - dim_date - 	at org.apache.hop.run.HopRun.main(HopRun.java:95)
+2569/11/28 20:07:22 - dim_date.hpl - ERROR: Unable to prepare for execution of the pipeline
+2569/11/28 20:07:22 - dim_date.hpl - org.apache.hop.core.exception.HopException: 
+2569/11/28 20:07:22 - dim_date.hpl - We failed to initialize at least one transform.  Execution can not begin!
+2569/11/28 20:07:22 - dim_date.hpl - 
+2569/11/28 20:07:22 - dim_date.hpl - 
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.pipeline.Pipeline.prepareExecutionInternal(Pipeline.java:1285)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.pipeline.Pipeline.prepareExecution(Pipeline.java:597)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.pipeline.engines.local.LocalPipelineEngine.prepareExecution(LocalPipelineEngine.java:327)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.pipeline.Pipeline.execute(Pipeline.java:571)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.workflow.actions.pipeline.ActionPipeline.execute(ActionPipeline.java:591)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.workflow.Workflow.executeFromStart(Workflow.java:858)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.workflow.Workflow.executeFromStart(Workflow.java:1037)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.workflow.Workflow.executeFromStart(Workflow.java:544)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.workflow.Workflow.startExecution(Workflow.java:343)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.workflow.engines.local.LocalWorkflowEngine.startExecution(LocalWorkflowEngine.java:265)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.run.HopRunBase.runWorkflow(HopRunBase.java:473)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.run.HopRunBase.runWorkflow(HopRunBase.java:405)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.run.HopRunBase.run(HopRunBase.java:230)
+2569/11/28 20:07:22 - dim_date.hpl - 	at org.apache.hop.run.HopRun.main(HopRun.java:95)
+2569/11/28 20:07:22 - load_coffee_dw - Finished action [dim_date.hpl] (result=[false])
+2569/11/28 20:07:22 - load_coffee_dw - Workflow execution finished

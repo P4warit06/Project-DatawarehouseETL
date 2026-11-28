@@ -1,0 +1,15 @@
+{
+  "name" : "dim_date.hpl",
+  "filename" : null,
+  "id" : "2fe8f184-052d-498a-adb9-847d76b87e47",
+  "parentId" : "78062ab1-9bc2-4fb7-9320-af61e024429a",
+  "executionType" : "Action",
+  "executorXml" : null,
+  "metadataJson" : null,
+  "runConfigurationName" : null,
+  "logLevel" : "BASIC",
+  "environmentDetails" : { },
+  "registrationDate" : 1795870422923,
+  "executionStartDate" : 1795870422923,
+  "copyNr" : null
+}
