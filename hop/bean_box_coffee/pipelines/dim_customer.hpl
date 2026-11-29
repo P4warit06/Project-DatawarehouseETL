@@ -30,6 +30,16 @@
       <to>Upsert dim_customer</to>
       <enabled>Y</enabled>
     </hop>
+    <hop>
+      <from>Compute full_name and age_group</from>
+      <to>Select dim_customer fields</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Select dim_customer fields</from>
+      <to>Save dim_customer.sql</to>
+      <enabled>Y</enabled>
+    </hop>
   </order>
   <transform>
     <name>Read customers</name>
@@ -66,7 +76,7 @@ FROM customers;</sql>
     <name>Compute full_name and age_group</name>
     <type>ScriptValueMod</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
@@ -185,6 +195,85 @@ if (birth_date != null) {
     <GUI>
       <xloc>544</xloc>
       <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Select dim_customer fields</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <fields>
+      <field>
+        <name>customer_id</name>
+      </field>
+      <field>
+        <name>full_name</name>
+      </field>
+      <field>
+        <name>gender</name>
+      </field>
+      <field>
+        <name>birth_date</name>
+      </field>
+      <field>
+        <name>age_group</name>
+      </field>
+      <field>
+        <name>member_tier</name>
+      </field>
+      <field>
+        <name>join_date</name>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>336</xloc>
+      <yloc>240</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Save dim_customer.sql</name>
+    <type>SQLFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_dw</connection>
+    <schema/>
+    <table>dim_customer</table>
+    <truncate>N</truncate>
+    <create>N</create>
+    <encoding>UTF-8</encoding>
+    <dateformat>yyyy-MM-dd</dateformat>
+    <AddToResult>N</AddToResult>
+    <StartNewLine>Y</StartNewLine>
+    <file>
+      <name>${PROJECT_HOME}/output/dim_customer</name>
+      <extension>sql</extension>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <splitevery>0</splitevery>
+      <create_parent_folder>Y</create_parent_folder>
+      <DoNotOpenNewFileInit>Y</DoNotOpenNewFileInit>
+    </file>
+    <attributes/>
+    <GUI>
+      <xloc>544</xloc>
+      <yloc>240</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>

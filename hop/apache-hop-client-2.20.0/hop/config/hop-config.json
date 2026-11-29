@@ -455,7 +455,7 @@
     "environmentMandatory" : false,
     "sortByNameLastUsedProjects" : false,
     "clearingDbCacheWhenSwitching" : true,
-    "defaultProject" : "default",
+    "defaultProject" : "bean_box_coffee",
     "defaultEnvironment" : null,
     "standardParentProject" : "default",
     "standardProjectsFolder" : null,

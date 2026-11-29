@@ -25,12 +25,17 @@
       <to>Upsert dim_product</to>
       <enabled>Y</enabled>
     </hop>
+    <hop>
+      <from>Read products + categories</from>
+      <to>Save dim_product.sql</to>
+      <enabled>Y</enabled>
+    </hop>
   </order>
   <transform>
     <name>Read products + categories</name>
     <type>TableInput</type>
     <description/>
-    <distribute>Y</distribute>
+    <distribute>N</distribute>
     <custom_distribution/>
     <copies>1</copies>
     <partitioning>
@@ -115,6 +120,44 @@ INNER JOIN product_categories c ON p.category_id = c.category_id;</sql>
     <GUI>
       <xloc>384</xloc>
       <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Save dim_product.sql</name>
+    <type>SQLFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_dw</connection>
+    <schema/>
+    <table>dim_product</table>
+    <truncate>N</truncate>
+    <create>N</create>
+    <encoding>UTF-8</encoding>
+    <dateformat>yyyy-MM-dd</dateformat>
+    <AddToResult>N</AddToResult>
+    <StartNewLine>Y</StartNewLine>
+    <file>
+      <name>${PROJECT_HOME}/output/dim_product</name>
+      <extension>sql</extension>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <splitevery>0</splitevery>
+      <create_parent_folder>Y</create_parent_folder>
+      <DoNotOpenNewFileInit>Y</DoNotOpenNewFileInit>
+    </file>
+    <attributes/>
+    <GUI>
+      <xloc>368</xloc>
+      <yloc>240</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>
