@@ -1,0 +1,202 @@
+table 'coffee_dw fact_sales'
+	lineageTag: 3b59bcfd-3a71-4fce-a8dc-940880c957da
+
+	measure 'Net Sales' = SUM('coffee_dw fact_sales'[net_amount])
+		formatString: #,0.00
+
+	measure 'Profit' = SUM('coffee_dw fact_sales'[profit_amount])
+		formatString: #,0.00
+
+	measure 'Units Sold' = SUM('coffee_dw fact_sales'[quantity])
+		formatString: #,0.00
+
+	measure 'Orders' = DISTINCTCOUNT('coffee_dw fact_sales'[order_id])
+		formatString: #,0.00
+
+	measure 'Average Ticket' = DIVIDE([Net Sales], [Orders])
+		formatString: #,0.00
+
+	measure 'Profit Margin' = DIVIDE([Profit], [Net Sales])
+		formatString: 0.00%
+
+	measure 'Sales per Active Day' = DIVIDE([Net Sales], DISTINCTCOUNT('coffee_dw dim_date'[date_key]))
+		formatString: #,0.00
+
+	column sales_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 23e2b166-8f0c-4a85-b11a-387663289556
+		summarizeBy: sum
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 273f9085-80b0-499f-a224-4a087527a30b
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d301b8e1-4893-4376-98f1-597b1e5c5ff7
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: cfbf2cba-6f71-42cc-9f9c-df38cd9782df
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 15d2734c-6cb7-456f-81ea-da08a810f099
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ebd2a22-e42a-40f2-93bf-ee269c65b28a
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f67e7669-c150-42ef-9738-33bd76357dde
+		summarizeBy: none
+		sourceColumn: payment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 18164c49-3170-4580-87dd-39eb184b194a
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f22d46b-e565-4acc-94f7-59a40b68f1cc
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: eb1a064f-c018-4fe5-a2ce-b3fc26539a5c
+		summarizeBy: sum
+		sourceColumn: order_hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: b4b2fc3f-a291-490f-ae8f-fe655aa1b980
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: adbb13d1-332b-4fbe-b558-f278b9bf92ab
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 79c69fc2-661d-4bee-8a2c-6b5bb5268348
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_amount
+		dataType: double
+		lineageTag: 07e36c3a-52fa-4ee1-8ba2-84e7d082f461
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: dec6a53a-adee-457f-a422-65b6629ac4ca
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_amount
+		dataType: double
+		lineageTag: 94020377-8f10-4496-866e-1e7d17a1fe2d
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cost_amount
+		dataType: double
+		lineageTag: ed37d9a5-76e0-41d1-a08b-9631c37278a5
+		summarizeBy: sum
+		sourceColumn: cost_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit_amount
+		dataType: double
+		lineageTag: 14d41ddc-03f5-4b5d-82f7-cff5e4c483ab
+		summarizeBy: sum
+		sourceColumn: profit_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'coffee_dw fact_sales' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_fact_sales = Source{[Schema="coffee_dw",Item="fact_sales"]}[Data]
+				in
+				    coffee_dw_fact_sales
+
+	annotation PBI_ResultType = Table
+

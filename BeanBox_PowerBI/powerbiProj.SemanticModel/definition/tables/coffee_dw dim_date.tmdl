@@ -1,0 +1,125 @@
+table 'coffee_dw dim_date'
+	lineageTag: 30f22cd8-7442-4538-94d9-d617b46e9afd
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 33398603-34f5-4e0f-98f2-69350e9a76a2
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bf11006f-d21b-4629-a65d-0953c00440a3
+		summarizeBy: none
+		sourceColumn: full_date
+
+		variation Variation
+			isDefault
+			relationship: 71b46986-d795-46ce-a1d5-5080e798dd4f
+			defaultHierarchy: LocalDateTable_36aec68b-604a-481b-a31c-c5bb971f5fe8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: b06700d2-96ed-47ed-ab4a-db2c4602afd2
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 0a99859d-7e91-4a00-9d52-2134f203eaaf
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 89944d37-322e-47c1-b920-a01e04b38219
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: string
+		lineageTag: aa896a8d-2597-429c-b6b8-a9e836d74437
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: b5e7ba0e-2d47-4a1e-b061-4f738f087eeb
+		summarizeBy: sum
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c127fc1-7111-498a-8e21-b2a8f3994cd1
+		summarizeBy: sum
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: e8fe78ec-badd-41a7-a340-c824d90c1a0e
+		summarizeBy: none
+		sourceColumn: month_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_no
+		dataType: int64
+		formatString: 0
+		lineageTag: d9825e45-3fc1-4fc0-9d9f-162448deadce
+		summarizeBy: sum
+		sourceColumn: quarter_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_no
+		dataType: int64
+		formatString: 0
+		lineageTag: bb784398-e4c9-4ba4-9be0-6366b861a479
+		summarizeBy: sum
+		sourceColumn: year_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: c646243c-3fd6-4aef-b9a0-9dd5ad0edadb
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'coffee_dw dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_dim_date = Source{[Schema="coffee_dw",Item="dim_date"]}[Data]
+				in
+				    coffee_dw_dim_date
+
+	annotation PBI_ResultType = Table
+

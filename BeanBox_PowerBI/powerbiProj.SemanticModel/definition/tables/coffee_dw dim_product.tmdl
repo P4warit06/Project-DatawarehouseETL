@@ -1,0 +1,76 @@
+table 'coffee_dw dim_product'
+	lineageTag: 381e885d-bf66-45b3-8e83-1899f02f1f0b
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a5dcaea0-9ef3-43d0-8354-50bd7b10ad63
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 418a6303-9659-4f9f-ae86-e980d9f9639d
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 4e258cb2-5e54-4272-ab13-64e2f3b6ce4e
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column temperature
+		dataType: string
+		lineageTag: d7a887b5-a35a-49b0-b060-f722fe6287c5
+		summarizeBy: none
+		sourceColumn: temperature
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: 75a98799-6bd2-41e6-acfa-ba9ebba05380
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: b87df355-3437-4ba3-b4fa-bee42f48f9a9
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_cost
+		dataType: double
+		lineageTag: 8b860f40-4034-4eec-9e18-b26d24078093
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'coffee_dw dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_dim_product = Source{[Schema="coffee_dw",Item="dim_product"]}[Data]
+				in
+				    coffee_dw_dim_product
+
+	annotation PBI_ResultType = Table
+

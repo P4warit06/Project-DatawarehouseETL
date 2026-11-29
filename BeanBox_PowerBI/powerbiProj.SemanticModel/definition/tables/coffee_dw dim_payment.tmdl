@@ -1,0 +1,48 @@
+table 'coffee_dw dim_payment'
+	lineageTag: f11413ac-68f2-404b-b333-78d26f57de7f
+
+	column payment_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d67c5b2-02e3-4136-af42-0e4faabd4cd2
+		summarizeBy: none
+		sourceColumn: payment_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cc535eba-a64d-41f8-93ad-50b4385fbc1b
+		summarizeBy: none
+		sourceColumn: payment_method_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column method_name
+		dataType: string
+		lineageTag: 4e5bcfee-e895-4148-9037-621f4556e47d
+		summarizeBy: none
+		sourceColumn: method_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column method_type
+		dataType: string
+		lineageTag: e1b0efa8-6a04-4434-b648-b2acf87e85d3
+		summarizeBy: none
+		sourceColumn: method_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'coffee_dw dim_payment' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_dim_payment = Source{[Schema="coffee_dw",Item="dim_payment"]}[Data]
+				in
+				    coffee_dw_dim_payment
+
+	annotation PBI_ResultType = Table
+
