@@ -7,6 +7,8 @@ Thumbs.db
 
 # Apache Hop: install the client locally, do not commit it
 apache-hop-client*/
+hop-2/
+*.jar
 hop/**/output/
 hop/**/audit/
 

@@ -11,7 +11,7 @@ MySQL 8 source DB → Apache Hop ETL → star schema → Power BI dashboard.
 ├── report/               Final Word report (drafts/ = older version)
 ├── sql/                  Run in order: 01 → 02 → 03, then 04 for Q1–Q12
 ├── hop/bean_box_coffee/  Apache Hop project: 7 pipelines + 1 workflow
-├── powerbi/              .pbix report + PBIP project (powerbiProj.*)
+├── powerbi/              PBIP project (powerbiProj.*): open in Power BI Desktop, save as .pbix
 ├── scripts/              Python: fake data generator, Word report builder
 └── submission/           Ready-to-hand-in copy of the 4 deliverables
 ```
