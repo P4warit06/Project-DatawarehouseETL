@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "answer",
+  "position": {
+    "x": 20,
+    "y": 552,
+    "width": 1240,
+    "height": 160,
+    "tabOrder": 3,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "คำตอบ / Insight",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "เครื่องดื่มเย็นขายมากกว่าร้อนทุกเดือน สูงสุดช่วงหน้าร้อน (เม.ย. 2025: 8,551 แก้ว) เครื่องดื่มร้อนเพิ่มขึ้นช่วงหน้าหนาว (ธ.ค. 2025: 3,456 แก้ว) ควรปรับสต็อกน้ำแข็ง/เมนูร้อนตามฤดู",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

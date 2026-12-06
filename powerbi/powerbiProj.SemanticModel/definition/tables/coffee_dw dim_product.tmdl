@@ -63,6 +63,13 @@ table 'coffee_dw dim_product'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column 'Product Label' = 'coffee_dw dim_product'[product_name] & " (" & 'coffee_dw dim_product'[temperature] & ")"
+		dataType: string
+		lineageTag: 5b0c1d2e-0003-4a00-9000-00000000d003
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'coffee_dw dim_product' = m
 		mode: import
 		source =

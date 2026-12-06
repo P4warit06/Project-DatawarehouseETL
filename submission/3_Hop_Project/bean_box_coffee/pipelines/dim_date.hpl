@@ -33,7 +33,17 @@
     </hop>
     <hop>
       <from>Compute date attributes</from>
-      <to>Upsert dim_date</to>
+      <to>Check existing dim_date</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check existing dim_date</from>
+      <to>Keep new rows only</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Keep new rows only</from>
+      <to>Write dim_date</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -235,9 +245,9 @@ if (month_no >= 3 &amp;&amp; month_no &lt;= 5) {
     </GUI>
   </transform>
   <transform>
-    <name>Upsert dim_date</name>
-    <type>InsertUpdate</type>
-    <description/>
+    <name>Check existing dim_date</name>
+    <type>DBLookup</type>
+    <description>Find rows already in coffee_dw.dim_date by business key date_key</description>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -245,12 +255,16 @@ if (month_no >= 3 &amp;&amp; month_no &lt;= 5) {
       <method>none</method>
       <schema_name/>
     </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
     <connection>coffee_dw</connection>
-    <commit>500</commit>
-    <update_bypassed>N</update_bypassed>
+    <cache_load_all>Y</cache_load_all>
     <lookup>
       <schema>coffee_dw</schema>
       <table>dim_date</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
       <key>
         <name>date_key</name>
         <field>date_key</field>
@@ -259,68 +273,126 @@ if (month_no >= 3 &amp;&amp; month_no &lt;= 5) {
       </key>
       <value>
         <name>date_key</name>
-        <rename>date_key</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>full_date</name>
-        <rename>full_date</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>day_of_month</name>
-        <rename>day_of_month</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>day_name</name>
-        <rename>day_name</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>day_of_week</name>
-        <rename>day_of_week</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>is_weekend</name>
-        <rename>is_weekend</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>week_of_year</name>
-        <rename>week_of_year</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>month_no</name>
-        <rename>month_no</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>month_name</name>
-        <rename>month_name</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>quarter_no</name>
-        <rename>quarter_no</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>year_no</name>
-        <rename>year_no</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>season</name>
-        <rename>season</rename>
-        <update>Y</update>
+        <rename>existing_key</rename>
+        <default/>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
       </value>
     </lookup>
     <attributes/>
     <GUI>
       <xloc>640</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Keep new rows only</name>
+    <type>FilterRows</type>
+    <description>Only rows not yet in the warehouse go on (safe re-run)</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Write dim_date</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>existing_key</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <GUI>
+      <xloc>816</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Write dim_date</name>
+    <type>TableOutput</type>
+    <description>Insert new rows into coffee_dw.dim_date</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_dw</connection>
+    <schema>coffee_dw</schema>
+    <table>dim_date</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>date_key</column_name>
+        <stream_name>date_key</stream_name>
+      </field>
+      <field>
+        <column_name>full_date</column_name>
+        <stream_name>full_date</stream_name>
+      </field>
+      <field>
+        <column_name>day_of_month</column_name>
+        <stream_name>day_of_month</stream_name>
+      </field>
+      <field>
+        <column_name>day_name</column_name>
+        <stream_name>day_name</stream_name>
+      </field>
+      <field>
+        <column_name>day_of_week</column_name>
+        <stream_name>day_of_week</stream_name>
+      </field>
+      <field>
+        <column_name>is_weekend</column_name>
+        <stream_name>is_weekend</stream_name>
+      </field>
+      <field>
+        <column_name>week_of_year</column_name>
+        <stream_name>week_of_year</stream_name>
+      </field>
+      <field>
+        <column_name>month_no</column_name>
+        <stream_name>month_no</stream_name>
+      </field>
+      <field>
+        <column_name>month_name</column_name>
+        <stream_name>month_name</stream_name>
+      </field>
+      <field>
+        <column_name>quarter_no</column_name>
+        <stream_name>quarter_no</stream_name>
+      </field>
+      <field>
+        <column_name>year_no</column_name>
+        <stream_name>year_no</stream_name>
+      </field>
+      <field>
+        <column_name>season</column_name>
+        <stream_name>season</stream_name>
+      </field>
+    </fields>
+    <attributes/>
+    <GUI>
+      <xloc>992</xloc>
       <yloc>128</yloc>
     </GUI>
   </transform>

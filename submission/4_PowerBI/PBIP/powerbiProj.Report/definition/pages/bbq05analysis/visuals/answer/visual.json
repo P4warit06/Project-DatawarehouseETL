@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "answer",
+  "position": {
+    "x": 20,
+    "y": 552,
+    "width": 1240,
+    "height": 160,
+    "tabOrder": 3,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "คำตอบ / Insight",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "08:00 เป็นชั่วโมงขายดีที่สุดทุกวัน (จันทร์ 08:00 สูงสุด 300,474 บาท) มี peak รอง 12:00-13:00 หลัง 18:00 ยอดลดลงชัด ควรจัดพนักงานเต็มกะช่วง 07:00-09:00 และ 12:00-13:00",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

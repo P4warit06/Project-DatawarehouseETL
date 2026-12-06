@@ -7,11 +7,14 @@ table 'coffee_dw fact_sales'
 	measure 'Profit' = SUM('coffee_dw fact_sales'[profit_amount])
 		formatString: #,0.00
 
-	measure 'Units Sold' = SUM('coffee_dw fact_sales'[quantity])
+	measure 'Cost' = SUM('coffee_dw fact_sales'[cost_amount])
 		formatString: #,0.00
 
+	measure 'Units Sold' = SUM('coffee_dw fact_sales'[quantity])
+		formatString: #,0
+
 	measure 'Orders' = DISTINCTCOUNT('coffee_dw fact_sales'[order_id])
-		formatString: #,0.00
+		formatString: #,0
 
 	measure 'Average Ticket' = DIVIDE([Net Sales], [Orders])
 		formatString: #,0.00
@@ -19,8 +22,26 @@ table 'coffee_dw fact_sales'
 	measure 'Profit Margin' = DIVIDE([Profit], [Net Sales])
 		formatString: 0.00%
 
-	measure 'Sales per Active Day' = DIVIDE([Net Sales], DISTINCTCOUNT('coffee_dw dim_date'[date_key]))
+	measure 'Sales per Active Day' = DIVIDE([Net Sales], CALCULATE(DISTINCTCOUNT('coffee_dw fact_sales'[date_key])))
 		formatString: #,0.00
+
+	measure 'Net Sales LY' = VAR y = MAX('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Net Sales], 'coffee_dw dim_date'[year_no] = y - 1)
+		formatString: #,0.00
+
+	measure 'Profit LY' = VAR y = MAX('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Profit], 'coffee_dw dim_date'[year_no] = y - 1)
+		formatString: #,0.00
+
+	measure 'Sales YoY %' = DIVIDE([Net Sales] - [Net Sales LY], [Net Sales LY])
+		formatString: 0.00%
+
+	measure 'Profit YoY %' = DIVIDE([Profit] - [Profit LY], [Profit LY])
+		formatString: 0.00%
+
+	measure 'Payment Share %' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED('coffee_dw dim_payment')))
+		formatString: 0.00%
+
+	measure 'Channel Share %' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED('coffee_dw fact_sales'[channel])))
+		formatString: 0.00%
 
 	column sales_key
 		dataType: int64

@@ -282,6 +282,7 @@ doc.add_heading("4 Star Schema และ ETL",1)
 para("คลังข้อมูล coffee_dw ใช้ fact_sales เป็น fact table และมี 6 dimensions ได้แก่ dim_date, dim_store, dim_product, dim_customer, dim_employee และ dim_payment ทุก dimension ใช้ surrogate key และ SCD Type 1")
 add_img(assets["star"])
 para("ลำดับ workflow คือ dim_date -> dim_store -> dim_product -> dim_customer -> dim_employee -> dim_payment -> fact_sales โดย fact pipeline ทำ lookup surrogate keys และคำนวณ gross_amount, net_amount, cost_amount และ profit_amount")
+para("ทุก pipeline จบด้วย Table output ที่เขียนลงตารางใน schema coffee_dw โดยตรง ก่อนเขียนจะมีขั้น Database lookup (cache) ตรวจ business key ว่ามีในตารางแล้วหรือยัง และ Filter rows ส่งต่อเฉพาะแถวใหม่ ทำให้รัน workflow หรือ pipeline ซ้ำได้โดยไม่เกิดข้อมูลซ้ำ (รันครั้งแรกใช้เวลาราว 16 วินาที ครั้งที่สองไม่มีแถวใหม่)")
 table(["Component","Grain / key","หน้าที่"],[("fact_sales","1 row per order line; sales_key","เก็บ measures และ foreign keys"),("dim_date","1 row per date; date_key yyyymmdd","เวลา วัน สัปดาห์ เดือน ไตรมาส ฤดู"),("dim_store","1 row per store; store_key","สาขา เขต จังหวัด วันเปิด"),("dim_product","1 row per product; product_key","สินค้า หมวด อุณหภูมิ ราคา ต้นทุน"),("dim_customer","1 row per customer; customer_key","สมาชิก อายุ เพศ tier; key 1 = Walk-in"),("dim_employee","1 row per employee; employee_key","พนักงาน ตำแหน่ง สาขา"),("dim_payment","1 row per payment method; payment_key","วิธีชำระและประเภท")],[1.4,2.1,3.1])
 
 doc.add_heading("4.1 Data Dictionary",2)
@@ -327,7 +328,7 @@ for i,((q,text),img) in enumerate(zip(analysis,imgs),1):
     doc.add_heading(f"{q} ผลวิเคราะห์",2); add_img(img,6.1); para(text)
 
 doc.add_heading("7 ตรวจความพร้อมก่อนส่ง",1)
-table(["รายการ","สถานะล่าสุด","สิ่งที่ต้องทำก่อนส่งจริง"],[("Word report","ปรับปรุงแล้ว","กรอกชื่อและรหัสนักศึกษา; ตรวจชื่อสมาชิกทีม"),("SQL scripts","มีครบ","ได้รันครบและตรวจผลลัพธ์ Q1-Q12 แล้ว (ดู 5.1)"),("Apache Hop","รันผ่านครบ 7 pipelines (Upsert ลง coffee_dw, รันซ้ำได้)","เก็บ screenshot/log row counts จากเครื่องของผู้ส่ง"),("Power BI","มี PBIX และ PBIP project 12 หน้า","เปิด refresh model และ export screenshot ของแต่ละหน้า หากอาจารย์ต้องการภาพจาก Power BI โดยตรง"),("Submission package","ไฟล์อยู่ในโฟลเดอร์โครงการ","zip รายงาน, SQL, Hop project และ Power BI ตามรูปแบบที่อาจารย์กำหนด")],[1.5,1.8,3.2])
+table(["รายการ","สถานะล่าสุด","สิ่งที่ต้องทำก่อนส่งจริง"],[("Word report","ปรับปรุงแล้ว","กรอกชื่อและรหัสนักศึกษา; ตรวจชื่อสมาชิกทีม"),("SQL scripts","มีครบ","ได้รันครบและตรวจผลลัพธ์ Q1-Q12 แล้ว (ดู 5.1)"),("Apache Hop","รันผ่านครบ 7 pipelines (Upsert ลง coffee_dw, รันซ้ำได้)","เก็บ screenshot/log row counts จากเครื่องของผู้ส่ง"),("Power BI","PBIP project: หน้า Overview + Q1-Q12 (หน้าละ 2 visual + คำตอบ) เชื่อม MySQL coffee_dw","เปิด refresh model และ export screenshot ของแต่ละหน้า หากอาจารย์ต้องการภาพจาก Power BI โดยตรง"),("Submission package","ไฟล์อยู่ในโฟลเดอร์โครงการ","zip รายงาน, SQL, Hop project และ Power BI ตามรูปแบบที่อาจารย์กำหนด")],[1.5,1.8,3.2])
 para("หมายเหตุ: ตัวเลขในหัวข้อ 5.1 มาจากการรัน ETL และ SQL จริงบน coffee_dw ส่วนกราฟคำนวณจากข้อมูล synthetic seed 42 ชุดเดียวกัน หากมีการเปลี่ยน seed หรือแก้ข้อมูล ตัวเลขผลลัพธ์และบทวิเคราะห์ต้องอัปเดตตาม")
 
 doc.save(OUT)

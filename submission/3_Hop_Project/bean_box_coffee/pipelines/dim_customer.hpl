@@ -27,7 +27,17 @@
     </hop>
     <hop>
       <from>Compute full_name and age_group</from>
-      <to>Upsert dim_customer</to>
+      <to>Check existing dim_customer</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check existing dim_customer</from>
+      <to>Keep new rows only</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Keep new rows only</from>
+      <to>Write dim_customer</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -123,9 +133,77 @@ if (birth_date != null) {
     </GUI>
   </transform>
   <transform>
-    <name>Upsert dim_customer</name>
-    <type>InsertUpdate</type>
-    <description/>
+    <name>Check existing dim_customer</name>
+    <type>DBLookup</type>
+    <description>Find rows already in coffee_dw.dim_customer by business key customer_id</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>coffee_dw</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_customer</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <key>
+        <name>customer_id</name>
+        <field>customer_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>customer_key</name>
+        <rename>existing_key</rename>
+        <default/>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes/>
+    <GUI>
+      <xloc>544</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Keep new rows only</name>
+    <type>FilterRows</type>
+    <description>Only rows not yet in the warehouse go on (safe re-run)</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Write dim_customer</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>existing_key</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <GUI>
+      <xloc>720</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Write dim_customer</name>
+    <type>TableOutput</type>
+    <description>Insert new rows into coffee_dw.dim_customer</description>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -134,56 +212,55 @@ if (birth_date != null) {
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
-    <commit>100</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>coffee_dw</schema>
-      <table>dim_customer</table>
-      <key>
-        <name>customer_id</name>
-        <field>customer_id</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>customer_id</name>
-        <rename>customer_id</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>full_name</name>
-        <rename>full_name</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>gender</name>
-        <rename>gender</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>birth_date</name>
-        <rename>birth_date</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>age_group</name>
-        <rename>age_group</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>member_tier</name>
-        <rename>member_tier</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>join_date</name>
-        <rename>join_date</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
+    <schema>coffee_dw</schema>
+    <table>dim_customer</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>customer_id</column_name>
+        <stream_name>customer_id</stream_name>
+      </field>
+      <field>
+        <column_name>full_name</column_name>
+        <stream_name>full_name</stream_name>
+      </field>
+      <field>
+        <column_name>gender</column_name>
+        <stream_name>gender</stream_name>
+      </field>
+      <field>
+        <column_name>birth_date</column_name>
+        <stream_name>birth_date</stream_name>
+      </field>
+      <field>
+        <column_name>age_group</column_name>
+        <stream_name>age_group</stream_name>
+      </field>
+      <field>
+        <column_name>member_tier</column_name>
+        <stream_name>member_tier</stream_name>
+      </field>
+      <field>
+        <column_name>join_date</column_name>
+        <stream_name>join_date</stream_name>
+      </field>
+    </fields>
     <attributes/>
     <GUI>
-      <xloc>544</xloc>
+      <xloc>896</xloc>
       <yloc>128</yloc>
     </GUI>
   </transform>

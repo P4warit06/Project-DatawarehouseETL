@@ -58,7 +58,17 @@
     </hop>
     <hop>
       <from>Lookup dim_payment</from>
-      <to>Upsert fact_sales</to>
+      <to>Check existing fact_sales</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check existing fact_sales</from>
+      <to>Keep new rows only</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Keep new rows only</from>
+      <to>Write fact_sales</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -407,9 +417,77 @@ var profit_amount = net_amount - cost_amount;
     </GUI>
   </transform>
   <transform>
-    <name>Upsert fact_sales</name>
-    <type>InsertUpdate</type>
-    <description/>
+    <name>Check existing fact_sales</name>
+    <type>DBLookup</type>
+    <description>Find rows already in coffee_dw.fact_sales by business key order_item_id</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>coffee_dw</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>fact_sales</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <key>
+        <name>order_item_id</name>
+        <field>order_item_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>sales_key</name>
+        <rename>existing_key</rename>
+        <default/>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes/>
+    <GUI>
+      <xloc>320</xloc>
+      <yloc>256</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Keep new rows only</name>
+    <type>FilterRows</type>
+    <description>Only rows not yet in the warehouse go on (safe re-run)</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Write fact_sales</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>existing_key</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <GUI>
+      <xloc>496</xloc>
+      <yloc>256</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Write fact_sales</name>
+    <type>TableOutput</type>
+    <description>Insert new rows into coffee_dw.fact_sales</description>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -418,106 +496,95 @@ var profit_amount = net_amount - cost_amount;
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
+    <schema>coffee_dw</schema>
+    <table>fact_sales</table>
     <commit>1000</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>coffee_dw</schema>
-      <table>fact_sales</table>
-      <key>
-        <name>order_item_id</name>
-        <field>order_item_id</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>date_key</name>
-        <rename>dim_date_key</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>store_key</name>
-        <rename>store_key</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>product_key</name>
-        <rename>product_key</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>customer_key</name>
-        <rename>customer_key</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>employee_key</name>
-        <rename>employee_key</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>payment_key</name>
-        <rename>payment_key</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>order_id</name>
-        <rename>order_id</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>order_item_id</name>
-        <rename>order_item_id</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>order_hour</name>
-        <rename>order_hour</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>channel</name>
-        <rename>channel</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>quantity</name>
-        <rename>quantity</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>unit_price</name>
-        <rename>unit_price</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>gross_amount</name>
-        <rename>gross_amount</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>discount_amount</name>
-        <rename>discount_amount</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>net_amount</name>
-        <rename>net_amount</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>cost_amount</name>
-        <rename>cost_amount</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>profit_amount</name>
-        <rename>profit_amount</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>date_key</column_name>
+        <stream_name>dim_date_key</stream_name>
+      </field>
+      <field>
+        <column_name>store_key</column_name>
+        <stream_name>store_key</stream_name>
+      </field>
+      <field>
+        <column_name>product_key</column_name>
+        <stream_name>product_key</stream_name>
+      </field>
+      <field>
+        <column_name>customer_key</column_name>
+        <stream_name>customer_key</stream_name>
+      </field>
+      <field>
+        <column_name>employee_key</column_name>
+        <stream_name>employee_key</stream_name>
+      </field>
+      <field>
+        <column_name>payment_key</column_name>
+        <stream_name>payment_key</stream_name>
+      </field>
+      <field>
+        <column_name>order_id</column_name>
+        <stream_name>order_id</stream_name>
+      </field>
+      <field>
+        <column_name>order_item_id</column_name>
+        <stream_name>order_item_id</stream_name>
+      </field>
+      <field>
+        <column_name>order_hour</column_name>
+        <stream_name>order_hour</stream_name>
+      </field>
+      <field>
+        <column_name>channel</column_name>
+        <stream_name>channel</stream_name>
+      </field>
+      <field>
+        <column_name>quantity</column_name>
+        <stream_name>quantity</stream_name>
+      </field>
+      <field>
+        <column_name>unit_price</column_name>
+        <stream_name>unit_price</stream_name>
+      </field>
+      <field>
+        <column_name>gross_amount</column_name>
+        <stream_name>gross_amount</stream_name>
+      </field>
+      <field>
+        <column_name>discount_amount</column_name>
+        <stream_name>discount_amount</stream_name>
+      </field>
+      <field>
+        <column_name>net_amount</column_name>
+        <stream_name>net_amount</stream_name>
+      </field>
+      <field>
+        <column_name>cost_amount</column_name>
+        <stream_name>cost_amount</stream_name>
+      </field>
+      <field>
+        <column_name>profit_amount</column_name>
+        <stream_name>profit_amount</stream_name>
+      </field>
+    </fields>
     <attributes/>
     <GUI>
-      <xloc>320</xloc>
+      <xloc>672</xloc>
       <yloc>256</yloc>
     </GUI>
   </transform>

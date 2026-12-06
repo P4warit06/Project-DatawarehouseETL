@@ -22,7 +22,17 @@
   <order>
     <hop>
       <from>Read payment_methods</from>
-      <to>Upsert dim_payment</to>
+      <to>Check existing dim_payment</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check existing dim_payment</from>
+      <to>Keep new rows only</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Keep new rows only</from>
+      <to>Write dim_payment</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -54,9 +64,77 @@ FROM payment_methods;</sql>
     </GUI>
   </transform>
   <transform>
-    <name>Upsert dim_payment</name>
-    <type>InsertUpdate</type>
-    <description/>
+    <name>Check existing dim_payment</name>
+    <type>DBLookup</type>
+    <description>Find rows already in coffee_dw.dim_payment by business key payment_method_id</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>coffee_dw</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_payment</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <key>
+        <name>payment_method_id</name>
+        <field>payment_method_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>payment_key</name>
+        <rename>existing_key</rename>
+        <default/>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes/>
+    <GUI>
+      <xloc>384</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Keep new rows only</name>
+    <type>FilterRows</type>
+    <description>Only rows not yet in the warehouse go on (safe re-run)</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Write dim_payment</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>existing_key</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <GUI>
+      <xloc>560</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Write dim_payment</name>
+    <type>TableOutput</type>
+    <description>Insert new rows into coffee_dw.dim_payment</description>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -65,36 +143,39 @@ FROM payment_methods;</sql>
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
-    <commit>100</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>coffee_dw</schema>
-      <table>dim_payment</table>
-      <key>
-        <name>payment_method_id</name>
-        <field>payment_method_id</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>payment_method_id</name>
-        <rename>payment_method_id</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>method_name</name>
-        <rename>method_name</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>method_type</name>
-        <rename>method_type</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
+    <schema>coffee_dw</schema>
+    <table>dim_payment</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>payment_method_id</column_name>
+        <stream_name>payment_method_id</stream_name>
+      </field>
+      <field>
+        <column_name>method_name</column_name>
+        <stream_name>method_name</stream_name>
+      </field>
+      <field>
+        <column_name>method_type</column_name>
+        <stream_name>method_type</stream_name>
+      </field>
+    </fields>
     <attributes/>
     <GUI>
-      <xloc>384</xloc>
+      <xloc>736</xloc>
       <yloc>128</yloc>
     </GUI>
   </transform>

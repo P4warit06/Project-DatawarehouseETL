@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "answer",
+  "position": {
+    "x": 20,
+    "y": 552,
+    "width": 1240,
+    "height": 160,
+    "tabOrder": 3,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "คำตอบ / Insight",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ทุกกลุ่มอายุและเพศ (8 กลุ่ม) เลือก Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2 ควรใช้ Coffee เป็นสินค้าหลักของแคมเปญสมาชิก และใช้ Tea เป็นสินค้า cross-sell (กลุ่ม Unknown = ลูกค้าทั่วไปที่ไม่ใช่สมาชิก)",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

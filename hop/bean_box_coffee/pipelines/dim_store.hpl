@@ -22,7 +22,17 @@
   <order>
     <hop>
       <from>Read stores</from>
-      <to>Upsert dim_store</to>
+      <to>Check existing dim_store</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Check existing dim_store</from>
+      <to>Keep new rows only</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Keep new rows only</from>
+      <to>Write dim_store</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -56,9 +66,77 @@ FROM stores;</sql>
     </GUI>
   </transform>
   <transform>
-    <name>Upsert dim_store</name>
-    <type>InsertUpdate</type>
-    <description/>
+    <name>Check existing dim_store</name>
+    <type>DBLookup</type>
+    <description>Find rows already in coffee_dw.dim_store by business key store_id</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <cache_size>0</cache_size>
+    <cache>Y</cache>
+    <connection>coffee_dw</connection>
+    <cache_load_all>Y</cache_load_all>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_store</table>
+      <orderby/>
+      <fail_on_multiple>N</fail_on_multiple>
+      <eat_row_on_failure>N</eat_row_on_failure>
+      <key>
+        <name>store_id</name>
+        <field>store_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>store_key</name>
+        <rename>existing_key</rename>
+        <default/>
+        <type>Integer</type>
+        <trim_type>none</trim_type>
+      </value>
+    </lookup>
+    <attributes/>
+    <GUI>
+      <xloc>368</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Keep new rows only</name>
+    <type>FilterRows</type>
+    <description>Only rows not yet in the warehouse go on (safe re-run)</description>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <send_true_to>Write dim_store</send_true_to>
+    <send_false_to/>
+    <compare>
+      <condition>
+        <negated>N</negated>
+        <leftvalue>existing_key</leftvalue>
+        <function>IS NULL</function>
+        <rightvalue/>
+      </condition>
+    </compare>
+    <attributes/>
+    <GUI>
+      <xloc>544</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Write dim_store</name>
+    <type>TableOutput</type>
+    <description>Insert new rows into coffee_dw.dim_store</description>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -67,46 +145,47 @@ FROM stores;</sql>
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
-    <commit>100</commit>
-    <update_bypassed>N</update_bypassed>
-    <lookup>
-      <schema>coffee_dw</schema>
-      <table>dim_store</table>
-      <key>
-        <name>store_id</name>
-        <field>store_id</field>
-        <condition>=</condition>
-        <name2/>
-      </key>
-      <value>
-        <name>store_id</name>
-        <rename>store_id</rename>
-        <update>N</update>
-      </value>
-      <value>
-        <name>store_name</name>
-        <rename>store_name</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>district</name>
-        <rename>district</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>province</name>
-        <rename>province</rename>
-        <update>Y</update>
-      </value>
-      <value>
-        <name>open_date</name>
-        <rename>open_date</rename>
-        <update>Y</update>
-      </value>
-    </lookup>
+    <schema>coffee_dw</schema>
+    <table>dim_store</table>
+    <commit>1000</commit>
+    <truncate>N</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field/>
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field/>
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field/>
+    <fields>
+      <field>
+        <column_name>store_id</column_name>
+        <stream_name>store_id</stream_name>
+      </field>
+      <field>
+        <column_name>store_name</column_name>
+        <stream_name>store_name</stream_name>
+      </field>
+      <field>
+        <column_name>district</column_name>
+        <stream_name>district</stream_name>
+      </field>
+      <field>
+        <column_name>province</column_name>
+        <stream_name>province</stream_name>
+      </field>
+      <field>
+        <column_name>open_date</column_name>
+        <stream_name>open_date</stream_name>
+      </field>
+    </fields>
     <attributes/>
     <GUI>
-      <xloc>368</xloc>
+      <xloc>720</xloc>
       <yloc>128</yloc>
     </GUI>
   </transform>
