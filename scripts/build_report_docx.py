@@ -81,12 +81,22 @@ for r in lines:
     payment[r["pay"]]["orders"].add(r["oid"])
 
 def _font(size=24, bold=False):
+    # Windows, macOS and Linux fonts, so chart text has a real size on any machine
     candidates = [
         r"C:\Windows\Fonts\segoeui.ttf",
         r"C:\Windows\Fonts\arial.ttf",
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     ]
     if bold:
-        candidates.insert(0, r"C:\Windows\Fonts\segoeuib.ttf")
+        candidates = [
+            r"C:\Windows\Fonts\segoeuib.ttf",
+            r"C:\Windows\Fonts\arialbd.ttf",
+            "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        ] + candidates
     for p in candidates:
         if Path(p).exists():
             return ImageFont.truetype(p, size)
@@ -251,85 +261,202 @@ def add_img(path, width=6.25):
 
 def page(): doc.add_page_break()
 
-# Cover
+# ---------------------------------------------------------------- bilingual helpers
+# Every text block is written in English first, with the Thai text under it.
+THAI_FONT = "Leelawadee UI"
+for sty in ["Normal", "Title", "Heading 1", "Heading 2", "Heading 3"]:
+    styles[sty]._element.rPr.rFonts.set(qn("w:cs"), THAI_FONT)
+
+def T(en, th):
+    """Table cell text: English line, Thai line below."""
+    return f"{en}\n{th}"
+
+def bi(en, th):
+    """English paragraph, then the same text in Thai (grey)."""
+    para(en)
+    p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(8)
+    r = p.add_run(th); r.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
+    return p
+
+def h(level, en, th):
+    return doc.add_heading(f"{en} | {th}", level)
+
+# ---------------------------------------------------------------- cover
 p=doc.add_paragraph(style="Title"); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.add_run("Bean Box Coffee Data Warehouse")
+p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.add_run("Data Warehouse Design and OLAP Analysis Report").bold=True
 p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.add_run("รายงานการออกแบบคลังข้อมูลและการวิเคราะห์ OLAP").bold=True
 para("INT294 Data Warehouse and OLAP (1/2026)",align=WD_ALIGN_PARAGRAPH.CENTER)
-para("ฉบับตรวจสอบและปรับปรุงจากไฟล์โครงการที่มีอยู่",align=WD_ALIGN_PARAGRAPH.CENTER)
 doc.add_paragraph("\n\n")
-table(["รายการ","รายละเอียด"],[["ธุรกิจ","Bean Box Coffee ร้านกาแฟเชน 5 สาขาในกรุงเทพมหานคร"],["ระบบต้นทาง","coffee_src บน MySQL 8+"],["คลังข้อมูล","coffee_dw แบบ Star Schema: 1 Fact + 6 Dimensions"],["ETL","Apache Hop: 6 dimension pipelines + 1 fact pipeline + master workflow"],["BI","Power BI project มี 12 หน้าวิเคราะห์ตาม Q1-Q12"],["ข้อมูล","112,398 บิล และ 188,921 รายการสินค้า ระหว่างปี 2024-2025"],["ผู้จัดทำ","กรอกชื่อ-นามสกุลและรหัสนักศึกษาก่อนส่ง"]],[1.6,4.6])
+table([T("Item","รายการ"),T("Details","รายละเอียด")],[
+ [T("Business","ธุรกิจ"),T("Bean Box Coffee, a coffee chain with 5 branches in Bangkok","Bean Box Coffee ร้านกาแฟเชน 5 สาขาในกรุงเทพมหานคร")],
+ [T("Source system","ระบบต้นทาง"),T("coffee_src on MySQL 8+","coffee_src บน MySQL 8+")],
+ [T("Data warehouse","คลังข้อมูล"),T("coffee_dw star schema: 1 fact + 6 dimensions","coffee_dw แบบ Star Schema: 1 Fact + 6 Dimensions")],
+ [T("ETL","ETL"),T("Apache Hop: 6 dimension pipelines + 1 fact pipeline + master workflow","Apache Hop: 6 dimension pipelines + 1 fact pipeline + master workflow")],
+ [T("BI","BI"),T("Power BI project: Overview page + 12 analysis pages (Q1-Q12)","Power BI project: หน้า Overview + หน้าวิเคราะห์ 12 หน้า (Q1-Q12)")],
+ [T("Data","ข้อมูล"),T("112,398 bills and 188,921 order lines, 2024-2025","112,398 บิล และ 188,921 รายการสินค้า ระหว่างปี 2024-2025")],
+ [T("Prepared by","ผู้จัดทำ"),T("Fill in full name and student ID before submission","กรอกชื่อ-นามสกุลและรหัสนักศึกษาก่อนส่ง")]],[1.6,4.6])
 page()
 
-doc.add_heading("บทสรุปผู้บริหาร",1)
-para("รายงานฉบับนี้ออกแบบคลังข้อมูลสำหรับ Bean Box Coffee เพื่อให้ผู้บริหารวิเคราะห์ยอดขาย กำไร สินค้า ลูกค้า สาขา พนักงาน และการชำระเงินได้จากโครงสร้างข้อมูลเดียวกัน โดยใช้ grain ของ fact_sales เป็น 1 แถวต่อ 1 รายการสินค้าในบิล")
-para(f"จากข้อมูลตัวอย่างที่สร้างด้วย seed 42 พบยอดขายสุทธิปี 2025 เท่ากับ {money(annual[2025]['net'])} บาท เพิ่มขึ้น {((annual[2025]['net']/annual[2024]['net'])-1)*100:.2f}% จากปี 2024 ขณะที่กำไรเพิ่มขึ้น {((annual[2025]['profit']/annual[2024]['profit'])-1)*100:.2f}%. สาขาสยามมียอดขายสูงสุด และ PromptPay QR เป็นช่องทางชำระเงินที่มียอดขายสูงสุด")
-table(["Requirement จากโจทย์","สถานะในโครงการ","หลักฐานที่ตรวจพบ"],[["เลือกหนึ่งธุรกิจ","ครบ","Bean Box Coffee และขอบเขตข้อมูล 2024-2025"],["คำถามอย่างน้อย 10 ข้อ","ครบ","Q1-Q12 พร้อม measure และ dimension"],["ER Diagram + Star Schema + data dictionary","ครบในฉบับนี้","ภาพ ER/Star และตารางคำอธิบายข้อมูล"],["ETL ด้วย Hop","ครบระดับไฟล์","7 pipelines และ 1 workflow"],["SQL statements และผลลัพธ์","ปรับปรุงแล้ว","Q1-Q12 พร้อมตารางผลลัพธ์สรุป"],["Power BI และบทวิเคราะห์","มีโครงสร้างและกราฟตรวจสอบแทนภาพ PBIX","Power BI project 12 หน้า และกราฟ Q1-Q12 ในรายงาน"],["ไฟล์ส่ง 4 ประเภท","ครบ","Word, SQL, Hop project, PBIX อยู่ในโฟลเดอร์"]],[2.0,1.8,2.4])
+# ---------------------------------------------------------------- executive summary
+g_sales=((annual[2025]['net']/annual[2024]['net'])-1)*100; g_profit=((annual[2025]['profit']/annual[2024]['profit'])-1)*100
+h(1,"Executive Summary","บทสรุปผู้บริหาร")
+bi("This report designs a data warehouse for Bean Box Coffee so that managers can analyse sales, profit, products, customers, stores, employees and payments from one data model. The grain of fact_sales is one row per order line (one product on one bill).",
+   "รายงานฉบับนี้ออกแบบคลังข้อมูลสำหรับ Bean Box Coffee เพื่อให้ผู้บริหารวิเคราะห์ยอดขาย กำไร สินค้า ลูกค้า สาขา พนักงาน และการชำระเงินได้จากโครงสร้างข้อมูลเดียวกัน โดยใช้ grain ของ fact_sales เป็น 1 แถวต่อ 1 รายการสินค้าในบิล")
+bi(f"On the sample data (seed 42), net sales in 2025 were {money(annual[2025]['net'])} baht, up {g_sales:.2f}% on 2024, while profit grew {g_profit:.2f}%. Siam is the top store and PromptPay QR is the payment method with the highest sales.",
+   f"จากข้อมูลตัวอย่างที่สร้างด้วย seed 42 พบยอดขายสุทธิปี 2025 เท่ากับ {money(annual[2025]['net'])} บาท เพิ่มขึ้น {g_sales:.2f}% จากปี 2024 ขณะที่กำไรเพิ่มขึ้น {g_profit:.2f}% สาขาสยามมียอดขายสูงสุด และ PromptPay QR เป็นช่องทางชำระเงินที่มียอดขายสูงสุด")
+table([T("Assignment requirement","Requirement จากโจทย์"),T("Status","สถานะ"),T("Evidence","หลักฐาน")],[
+ [T("Choose one business","เลือกหนึ่งธุรกิจ"),T("Done","ครบ"),T("Bean Box Coffee, data 2024-2025","Bean Box Coffee และขอบเขตข้อมูล 2024-2025")],
+ [T("At least 10 questions","คำถามอย่างน้อย 10 ข้อ"),T("Done","ครบ"),T("Q1-Q12 with measures and dimensions","Q1-Q12 พร้อม measure และ dimension")],
+ [T("ER diagram + star schema + data dictionary","ER Diagram + Star Schema + คำอธิบายข้อมูล"),T("Done","ครบ"),T("ER/star diagrams and data dictionary tables","ภาพ ER/Star และตารางคำอธิบายข้อมูล")],
+ [T("ETL with Hop","ETL ด้วย Hop"),T("Done, run and verified","ครบ รันและตรวจแล้ว"),T("7 pipelines + 1 workflow; all rows reconcile with the source","7 pipelines และ 1 workflow; ข้อมูลตรงกับต้นทางทุกแถว")],
+ [T("SQL statements and results","SQL statements และผลลัพธ์"),T("Done","ครบ"),T("Q1-Q12 queries with result tables (section 5)","query Q1-Q12 พร้อมตารางผลลัพธ์ (หัวข้อ 5)")],
+ [T("Power BI and analysis","Power BI และบทวิเคราะห์"),T("Done","ครบ"),T("Overview + Q1-Q12 pages, each with charts and the answer","หน้า Overview + Q1-Q12 แต่ละหน้ามีกราฟและคำตอบ")],
+ [T("4 files to submit","ไฟล์ส่ง 4 ประเภท"),T("Done","ครบ"),T("Word, SQL scripts, Hop project, Power BI","Word, SQL scripts, Hop project, Power BI")]],[2.0,1.4,2.8])
 
-doc.add_heading("1 คำอธิบายธุรกิจ",1)
-para("Bean Box Coffee เป็นร้านกาแฟเชนสมมติ 5 สาขา ได้แก่ Siam, Silom, Ari, Ladprao และ Bang Na จำหน่าย Coffee, Tea, Non-Coffee, Bakery และ Snack ผ่านช่องทาง Walk-in และ Delivery รองรับ Cash, Credit Card, PromptPay QR, TrueMoney Wallet และ LINE MAN")
-para("ข้อมูล POS ครอบคลุมวันที่ 1 มกราคม 2024 ถึง 31 ธันวาคม 2025 โดย Bang Na เปิดวันที่ 1 มิถุนายน 2024 มีลูกค้าสมาชิก Silver, Gold และ Platinum และใช้ลูกค้า Walk-in เป็นแถวพิเศษใน dim_customer เพื่อป้องกัน foreign key เป็นค่าว่าง")
+# ---------------------------------------------------------------- 1 business
+h(1,"1 Business Description","คำอธิบายธุรกิจ")
+bi("Bean Box Coffee is a fictional coffee chain with 5 branches: Siam, Silom, Ari, Ladprao and Bang Na. It sells Coffee, Tea, Non-Coffee, Bakery and Snack through Walk-in and Delivery, and accepts Cash, Credit Card, PromptPay QR, TrueMoney Wallet and LINE MAN.",
+   "Bean Box Coffee เป็นร้านกาแฟเชนสมมติ 5 สาขา ได้แก่ Siam, Silom, Ari, Ladprao และ Bang Na จำหน่าย Coffee, Tea, Non-Coffee, Bakery และ Snack ผ่านช่องทาง Walk-in และ Delivery รองรับ Cash, Credit Card, PromptPay QR, TrueMoney Wallet และ LINE MAN")
+bi("The POS data covers 1 January 2024 to 31 December 2025. Bang Na opened on 1 June 2024. Members are Silver, Gold or Platinum. A special Walk-in Customer row in dim_customer is used for bills without a member, so the foreign key is never empty.",
+   "ข้อมูล POS ครอบคลุมวันที่ 1 มกราคม 2024 ถึง 31 ธันวาคม 2025 โดย Bang Na เปิดวันที่ 1 มิถุนายน 2024 มีลูกค้าสมาชิก Silver, Gold และ Platinum และใช้ลูกค้า Walk-in เป็นแถวพิเศษใน dim_customer เพื่อป้องกัน foreign key เป็นค่าว่าง")
 
-doc.add_heading("2 คำถามทางธุรกิจ",1)
-questions=[("Q1","ยอดขายและกำไรรายเดือนเป็นอย่างไร และปี 2025 โตจาก 2024 กี่เปอร์เซ็นต์","net_amount, profit_amount","Date"),("Q2","สาขาไหนทำยอดขายและกำไรสูงสุดหรือต่ำสุด","net_amount, profit_amount","Store"),("Q3","สินค้า Top 10 ที่ขายดีที่สุดมีอะไรบ้าง","quantity, net_amount","Product"),("Q4","หมวดสินค้าใดมี profit margin สูงสุด","profit_amount / net_amount","Product category"),("Q5","ช่วงเวลาและวันใดขายดีที่สุดเพื่อจัดกะพนักงาน","order count, net_amount","Date, order_hour"),("Q6","สมาชิกแต่ละระดับใช้จ่ายต่อบิลต่างจากลูกค้าทั่วไปเท่าไร","average ticket","Customer tier"),("Q7","ช่องทางชำระเงินใดมียอดสูงสุดและเปลี่ยนไปตามเวลาอย่างไร","net_amount, order count","Payment, Date"),("Q8","พนักงานคนใดขายได้มากที่สุดในแต่ละสาขา","net_amount","Employee, Store"),("Q9","วันธรรมดากับสุดสัปดาห์ต่างกันอย่างไรในแต่ละสาขา","net_amount","Store, Date"),("Q10","เครื่องดื่มร้อนกับเย็นต่างกันตามเดือนหรือฤดูอย่างไร","quantity","Product, Date"),("Q11","กลุ่มอายุและเพศของสมาชิกชอบหมวดใด","quantity, net_amount","Customer, Product"),("Q12","ยอดขาย Delivery เทียบ Walk-in ในแต่ละสาขาเป็นอย่างไร","net_amount","Store, channel")]
-table(["ข้อ","คำถาม","Measure","Dimension"],questions,[.45,3.2,1.2,1.2])
+# ---------------------------------------------------------------- 2 questions
+h(1,"2 Business Questions","คำถามทางธุรกิจ")
+questions=[
+ ("Q1",T("What are monthly sales and profit, and how much did 2025 grow from 2024?","ยอดขายและกำไรรายเดือนเป็นอย่างไร และปี 2025 โตจาก 2024 กี่เปอร์เซ็นต์"),"net_amount, profit_amount","Date"),
+ ("Q2",T("Which store has the highest and lowest sales and profit?","สาขาไหนทำยอดขายและกำไรสูงสุดหรือต่ำสุด"),"net_amount, profit_amount","Store"),
+ ("Q3",T("What are the top 10 best-selling products (units and value)?","สินค้า Top 10 ที่ขายดีที่สุดมีอะไรบ้าง (จำนวนแก้วและยอดเงิน)"),"quantity, net_amount","Product"),
+ ("Q4",T("Which product category has the highest profit margin?","หมวดสินค้าใดมี profit margin สูงสุด"),"profit_amount / net_amount","Product category"),
+ ("Q5",T("Which hours and weekdays sell best (for staff scheduling)?","ช่วงเวลาและวันใดขายดีที่สุดเพื่อจัดกะพนักงาน"),"order count, net_amount","Date, order_hour"),
+ ("Q6",T("How does spend per bill differ between member tiers and non-members?","สมาชิกแต่ละระดับใช้จ่ายต่อบิลต่างจากลูกค้าทั่วไปเท่าไร"),"average ticket","Customer tier"),
+ ("Q7",T("Which payment method has the most sales, and how does the mix change over time?","ช่องทางชำระเงินใดมียอดสูงสุดและเปลี่ยนไปตามเวลาอย่างไร"),"net_amount, order count","Payment, Date"),
+ ("Q8",T("Which employee sells the most in each store?","พนักงานคนใดขายได้มากที่สุดในแต่ละสาขา"),"net_amount","Employee, Store"),
+ ("Q9",T("How do weekday and weekend sales differ by store?","วันธรรมดากับสุดสัปดาห์ต่างกันอย่างไรในแต่ละสาขา"),"net_amount","Store, Date"),
+ ("Q10",T("How do hot and iced drink sales differ by month or season?","เครื่องดื่มร้อนกับเย็นต่างกันตามเดือนหรือฤดูอย่างไร"),"quantity","Product, Date"),
+ ("Q11",T("Which product category does each member age/gender group prefer?","กลุ่มอายุและเพศของสมาชิกชอบหมวดใด"),"quantity, net_amount","Customer, Product"),
+ ("Q12",T("How do delivery and walk-in sales compare in each store?","ยอดขาย Delivery เทียบ Walk-in ในแต่ละสาขาเป็นอย่างไร"),"net_amount","Store, channel")]
+table([T("No.","ข้อ"),T("Question","คำถาม"),"Measure","Dimension"],questions,[.45,3.2,1.2,1.2])
 
-doc.add_heading("3 ER Diagram ระบบต้นทาง",1)
-para("ฐานข้อมูล coffee_src มี 8 ตารางหลักและใช้ foreign key เชื่อมโยงข้อมูลสาขา พนักงาน ลูกค้า สินค้า การชำระเงิน หัวบิล และรายการสินค้า")
+# ---------------------------------------------------------------- 3 ER
+h(1,"3 ER Diagram of the Source System","ER Diagram ระบบต้นทาง")
+bi("The coffee_src database has 8 main tables. Foreign keys link stores, employees, customers, products, payment methods, bill headers and bill lines.",
+   "ฐานข้อมูล coffee_src มี 8 ตารางหลักและใช้ foreign key เชื่อมโยงข้อมูลสาขา พนักงาน ลูกค้า สินค้า การชำระเงิน หัวบิล และรายการสินค้า")
 add_img(assets["er"])
-table(["ตาราง","Primary key","Foreign keys","บทบาท"],[("stores","store_id","-","สาขา"),("employees","employee_id","store_id","พนักงาน"),("customers","customer_id","-","สมาชิก"),("product_categories","category_id","-","หมวดสินค้า"),("products","product_id","category_id","สินค้า ราคา ต้นทุน"),("payment_methods","payment_method_id","-","วิธีชำระเงิน"),("orders","order_id","store_id, employee_id, customer_id, payment_method_id","หัวบิล"),("order_items","order_item_id","order_id, product_id","รายการสินค้า")],[1.6,1.3,2.1,1.6])
+table([T("Table","ตาราง"),"Primary key","Foreign keys",T("Role","บทบาท")],[
+ ("stores","store_id","-",T("Branch","สาขา")),("employees","employee_id","store_id",T("Employee","พนักงาน")),
+ ("customers","customer_id","-",T("Member","สมาชิก")),("product_categories","category_id","-",T("Product category","หมวดสินค้า")),
+ ("products","product_id","category_id",T("Product, price, cost","สินค้า ราคา ต้นทุน")),("payment_methods","payment_method_id","-",T("Payment method","วิธีชำระเงิน")),
+ ("orders","order_id","store_id, employee_id, customer_id, payment_method_id",T("Bill header","หัวบิล")),("order_items","order_item_id","order_id, product_id",T("Bill line","รายการสินค้า"))],[1.6,1.3,2.1,1.6])
 
-doc.add_heading("4 Star Schema และ ETL",1)
-para("คลังข้อมูล coffee_dw ใช้ fact_sales เป็น fact table และมี 6 dimensions ได้แก่ dim_date, dim_store, dim_product, dim_customer, dim_employee และ dim_payment ทุก dimension ใช้ surrogate key และ SCD Type 1")
+# ---------------------------------------------------------------- 4 star + ETL
+h(1,"4 Star Schema and ETL","Star Schema และ ETL")
+bi("The coffee_dw warehouse uses fact_sales as the fact table with 6 dimensions: dim_date, dim_store, dim_product, dim_customer, dim_employee and dim_payment. Every dimension has a surrogate key and uses SCD Type 1.",
+   "คลังข้อมูล coffee_dw ใช้ fact_sales เป็น fact table และมี 6 dimensions ได้แก่ dim_date, dim_store, dim_product, dim_customer, dim_employee และ dim_payment ทุก dimension ใช้ surrogate key และ SCD Type 1")
 add_img(assets["star"])
-para("ลำดับ workflow คือ dim_date -> dim_store -> dim_product -> dim_customer -> dim_employee -> dim_payment -> fact_sales โดย fact pipeline ทำ lookup surrogate keys และคำนวณ gross_amount, net_amount, cost_amount และ profit_amount")
-para("ทุก pipeline จบด้วย Table output ที่เขียนลงตารางใน schema coffee_dw โดยตรง ก่อนเขียนจะมีขั้น Database lookup (cache) ตรวจ business key ว่ามีในตารางแล้วหรือยัง และ Filter rows ส่งต่อเฉพาะแถวใหม่ ทำให้รัน workflow หรือ pipeline ซ้ำได้โดยไม่เกิดข้อมูลซ้ำ (รันครั้งแรกใช้เวลาราว 16 วินาที ครั้งที่สองไม่มีแถวใหม่)")
-table(["Component","Grain / key","หน้าที่"],[("fact_sales","1 row per order line; sales_key","เก็บ measures และ foreign keys"),("dim_date","1 row per date; date_key yyyymmdd","เวลา วัน สัปดาห์ เดือน ไตรมาส ฤดู"),("dim_store","1 row per store; store_key","สาขา เขต จังหวัด วันเปิด"),("dim_product","1 row per product; product_key","สินค้า หมวด อุณหภูมิ ราคา ต้นทุน"),("dim_customer","1 row per customer; customer_key","สมาชิก อายุ เพศ tier; key 1 = Walk-in"),("dim_employee","1 row per employee; employee_key","พนักงาน ตำแหน่ง สาขา"),("dim_payment","1 row per payment method; payment_key","วิธีชำระและประเภท")],[1.4,2.1,3.1])
+bi("The workflow runs dim_date -> dim_store -> dim_product -> dim_customer -> dim_employee -> dim_payment -> fact_sales. The fact pipeline looks up the surrogate keys and calculates gross_amount, net_amount, cost_amount and profit_amount.",
+   "ลำดับ workflow คือ dim_date -> dim_store -> dim_product -> dim_customer -> dim_employee -> dim_payment -> fact_sales โดย fact pipeline ทำ lookup surrogate keys และคำนวณ gross_amount, net_amount, cost_amount และ profit_amount")
+bi("Every pipeline ends with a Table output step that writes into the coffee_dw schema. Before it, a cached Database lookup checks whether the business key is already in the table, and Filter rows passes on only new rows. So the workflow or any single pipeline can be re-run without duplicate rows (first run about 16 seconds; a second run adds no rows).",
+   "ทุก pipeline จบด้วย Table output ที่เขียนลงตารางใน schema coffee_dw โดยตรง ก่อนเขียนจะมีขั้น Database lookup (cache) ตรวจ business key ว่ามีในตารางแล้วหรือยัง และ Filter rows ส่งต่อเฉพาะแถวใหม่ ทำให้รัน workflow หรือ pipeline ซ้ำได้โดยไม่เกิดข้อมูลซ้ำ (รันครั้งแรกใช้เวลาราว 16 วินาที ครั้งที่สองไม่มีแถวใหม่)")
+table(["Component","Grain / key",T("Purpose","หน้าที่")],[
+ ("fact_sales","1 row per order line; sales_key",T("Measures and foreign keys","เก็บ measures และ foreign keys")),
+ ("dim_date","1 row per date; date_key yyyymmdd",T("Date, day, week, month, quarter, season","เวลา วัน สัปดาห์ เดือน ไตรมาส ฤดู")),
+ ("dim_store","1 row per store; store_key",T("Branch, district, province, open date","สาขา เขต จังหวัด วันเปิด")),
+ ("dim_product","1 row per product; product_key",T("Product, category, temperature, price, cost","สินค้า หมวด อุณหภูมิ ราคา ต้นทุน")),
+ ("dim_customer","1 row per customer; customer_key",T("Member, age, gender, tier; key 1 = Walk-in","สมาชิก อายุ เพศ tier; key 1 = Walk-in")),
+ ("dim_employee","1 row per employee; employee_key",T("Employee, position, branch","พนักงาน ตำแหน่ง สาขา")),
+ ("dim_payment","1 row per payment method; payment_key",T("Payment method and type","วิธีชำระและประเภท"))],[1.4,2.1,3.1])
 
-doc.add_heading("4.1 Data Dictionary",2)
-dict_rows=[("fact_sales","sales_key, date_key, store_key, product_key, customer_key, employee_key, payment_key","keys ของ fact และ dimension"),("fact_sales","order_id, order_item_id, order_hour, channel","degenerate dimensions และ grain ของบิล"),("fact_sales","quantity, unit_price, gross_amount, discount_amount, net_amount, cost_amount, profit_amount","measures สำหรับวิเคราะห์ยอดขายและกำไร"),("dim_date","date_key, full_date, day_name, day_of_week, is_weekend, month_no, quarter_no, year_no, season","มิติวันและปฏิทิน"),("dim_store","store_key, store_id, store_name, district, province, open_date","มิติสาขา"),("dim_product","product_key, product_id, product_name, temperature, category_name, unit_price, unit_cost","มิติสินค้า"),("dim_customer","customer_key, customer_id, full_name, gender, birth_date, age_group, member_tier, join_date","มิติลูกค้าและสมาชิก"),("dim_employee","employee_key, employee_id, full_name, position, store_name, hire_date","มิติพนักงาน"),("dim_payment","payment_key, payment_method_id, method_name, method_type","มิติการชำระเงิน")]
-table(["Table","Columns","Meaning"],dict_rows,[1.2,3.0,2.3])
+h(2,"4.1 Data Dictionary","คำอธิบายข้อมูล")
+dict_rows=[
+ ("fact_sales","sales_key, date_key, store_key, product_key, customer_key, employee_key, payment_key",T("Fact and dimension keys","keys ของ fact และ dimension")),
+ ("fact_sales","order_id, order_item_id, order_hour, channel",T("Degenerate dimensions and bill grain","degenerate dimensions และ grain ของบิล")),
+ ("fact_sales","quantity, unit_price, gross_amount, discount_amount, net_amount, cost_amount, profit_amount",T("Measures for sales and profit","measures สำหรับวิเคราะห์ยอดขายและกำไร")),
+ ("dim_date","date_key, full_date, day_name, day_of_week, is_weekend, month_no, quarter_no, year_no, season",T("Calendar dimension","มิติวันและปฏิทิน")),
+ ("dim_store","store_key, store_id, store_name, district, province, open_date",T("Store dimension","มิติสาขา")),
+ ("dim_product","product_key, product_id, product_name, temperature, category_name, unit_price, unit_cost",T("Product dimension","มิติสินค้า")),
+ ("dim_customer","customer_key, customer_id, full_name, gender, birth_date, age_group, member_tier, join_date",T("Customer and member dimension","มิติลูกค้าและสมาชิก")),
+ ("dim_employee","employee_key, employee_id, full_name, position, store_name, hire_date",T("Employee dimension","มิติพนักงาน")),
+ ("dim_payment","payment_key, payment_method_id, method_name, method_type",T("Payment dimension","มิติการชำระเงิน"))]
+table(["Table","Columns",T("Meaning","ความหมาย")],dict_rows,[1.2,3.0,2.3])
 
-doc.add_heading("5 SQL Statements และผลลัพธ์",1)
-para("ไฟล์ sql/04_analytics_queries.sql มี query Q1-Q12 ครบตามคำถาม ในรายงานฉบับนี้เพิ่มผลลัพธ์สรุปจากข้อมูล seed 42 เพื่อให้ผู้อ่านตรวจสอบข้อสรุปได้ทันที")
+# ---------------------------------------------------------------- 5 SQL
+h(1,"5 SQL Statements and Results","SQL Statements และผลลัพธ์")
+bi("The file sql/04_analytics_queries.sql has one query for each question Q1-Q12. This section adds the result summary so readers can check each conclusion directly.",
+   "ไฟล์ sql/04_analytics_queries.sql มี query Q1-Q12 ครบตามคำถาม ในรายงานฉบับนี้เพิ่มผลลัพธ์สรุปเพื่อให้ผู้อ่านตรวจสอบข้อสรุปได้ทันที")
 table(["Check","Result"],[("Source orders",f"{len(orders):,} bills"),("Source order lines",f"{len(items):,} rows"),("Customers",f"{len(customers):,} members"),("Date dimension","731 dates from 2024-01-01 to 2025-12-31"),("Annual sales 2024",money(annual[2024]["net"])),("Annual sales 2025",money(annual[2025]["net"])),("Annual sales growth","16.69%"),("Annual profit growth","15.95%")],[2.2,4.3])
-doc.add_heading("5.1 ผลลัพธ์จากการรันจริงบน coffee_dw",2)
-para("ผลลัพธ์ด้านล่างได้จากการรัน Apache Hop workflow load_coffee_dw (7 pipelines สำเร็จทั้งหมด) แล้วรัน sql/04_analytics_queries.sql บนฐานข้อมูล coffee_dw โดยตรง ผลโหลด: dim_date 731, dim_store 5, dim_product 20, dim_customer 1,501, dim_employee 25, dim_payment 5, fact_sales 188,921 แถว (ตรงกับ order_items ต้นทาง) และรัน workflow ซ้ำแล้วจำนวนแถวเท่าเดิม")
-table(["Q","ผลลัพธ์จาก SQL"],[
- ("Q1","ยอดขายสุทธิ 2024 = 7,092,987.55 และ 2025 = 8,276,479.10 (+16.69%); กำไร 4,776,558.55 -> 5,538,309.10 (+15.95%); การเติบโตรายเดือนราว 27% ช่วง ม.ค.-พ.ค. 2025 และชะลอเหลือราว 10% ในเดือน ธ.ค."),
- ("Q2","Siam สูงสุด 4,429,463.60 (กำไร 2,972,983.60); Bang Na ต่ำสุด 1,547,863.35; margin ราว 67% ทุกสาขา"),
- ("Q3","Latte (Iced) 29,992 แก้ว / 2,181,255.00; Americano (Iced) 25,553; Thai Tea (Iced) 20,793; Caramel Macchiato (Iced) 15,027; Matcha Latte (Iced) 13,834"),
- ("Q4","margin สูงสุด Tea 69.47% และ Non-Coffee 69.31%; ต่ำสุด Snack 54.43%; Coffee ทำยอดสูงสุด 8,501,928.75 (margin 68.54%)"),
- ("Q5","08:00 เป็นช่วงขายดีสุดทุกวัน (จันทร์สูงสุด 300,474.15) และมี peak รองช่วง 12:00-13:00; หลัง 18:00 ยอดลดลงชัดเจน"),
- ("Q6","average ticket: Platinum 187.00, Non-member 138.47, Silver 131.85, Gold 124.17"),
- ("Q7","PromptPay QR ยอดรวมสูงสุด 5,007,481.25; ส่วนแบ่งเพิ่มจาก 26.02% (Q1 2024) เป็น 40.14% (Q4 2025) ขณะที่ Cash ลดจาก 27.24% เป็น 12.98%"),
- ("Q8","ผู้ขายสูงสุดต่อสาขา: Siam-Pim Chaiyo 1,477,879.60; Silom-Tanawat Saelim 1,226,224.25; Ladprao-Nattapong Kaewmanee 885,466.90; Ari-Anan Suksawat 860,218.80; Bang Na-Boon Boonma 522,573.90"),
- ("Q9","ยอดเฉลี่ยต่อวัน weekday -> weekend: Ari 3,538.76 -> 5,748.57; Siam 5,823.40 -> 6,653.01; Silom 5,968.77 -> 2,750.21; Ladprao 3,603.25 -> 3,689.68; Bang Na 2,755.80 -> 2,468.17 (Bang Na เปิด 2024-06-01 จึงมีวันขายน้อยกว่า)"),
- ("Q10","Iced ขายได้มากกว่า Hot ทุกเดือน; Hot สูงสุดในฤดูหนาว (ธ.ค. 2025: Hot 3,456 / Iced 6,616 แก้ว) และ Iced สูงสุดในฤดูร้อน (เม.ย. 2025: 8,551 แก้ว)"),
- ("Q11","ทุกกลุ่มอายุและเพศ (8 กลุ่ม) ชอบ Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2"),
- ("Q12","สัดส่วน Delivery: Bang Na 35.06%, Ladprao 29.74%, Ari 20.28%, Siam 15.11%, Silom 10.36% (Walk-in 65-90%)"),
+h(2,"5.1 Results from the Real Run on coffee_dw","ผลลัพธ์จากการรันจริงบน coffee_dw")
+bi("The results below come from running the Apache Hop workflow load_coffee_dw (all 7 pipelines succeeded) and then sql/04_analytics_queries.sql on coffee_dw. Loaded rows: dim_date 731, dim_store 5, dim_product 20, dim_customer 1,501, dim_employee 25, dim_payment 5, fact_sales 188,921 (same as the source order_items). A second workflow run left the row counts unchanged.",
+   "ผลลัพธ์ด้านล่างได้จากการรัน Apache Hop workflow load_coffee_dw (7 pipelines สำเร็จทั้งหมด) แล้วรัน sql/04_analytics_queries.sql บนฐานข้อมูล coffee_dw โดยตรง ผลโหลด: dim_date 731, dim_store 5, dim_product 20, dim_customer 1,501, dim_employee 25, dim_payment 5, fact_sales 188,921 แถว (ตรงกับ order_items ต้นทาง) และรัน workflow ซ้ำแล้วจำนวนแถวเท่าเดิม")
+table(["Q",T("SQL result","ผลลัพธ์จาก SQL")],[
+ ("Q1",T("Net sales 2024 = 7,092,987.55 and 2025 = 8,276,479.10 (+16.69%); profit 4,776,558.55 -> 5,538,309.10 (+15.95%); monthly growth about 27% in Jan-May 2025, slowing to about 10% in Dec.",
+         "ยอดขายสุทธิ 2024 = 7,092,987.55 และ 2025 = 8,276,479.10 (+16.69%); กำไร 4,776,558.55 -> 5,538,309.10 (+15.95%); การเติบโตรายเดือนราว 27% ช่วง ม.ค.-พ.ค. 2025 และชะลอเหลือราว 10% ในเดือน ธ.ค.")),
+ ("Q2",T("Siam highest 4,429,463.60 (profit 2,972,983.60); Bang Na lowest 1,547,863.35; margin about 67% at every store.",
+         "Siam สูงสุด 4,429,463.60 (กำไร 2,972,983.60); Bang Na ต่ำสุด 1,547,863.35; margin ราว 67% ทุกสาขา")),
+ ("Q3",T("Latte (Iced) 29,992 cups / 2,181,255.00; Americano (Iced) 25,553; Thai Tea (Iced) 20,793; Caramel Macchiato (Iced) 15,027; Matcha Latte (Iced) 13,834.",
+         "Latte (Iced) 29,992 แก้ว / 2,181,255.00; Americano (Iced) 25,553; Thai Tea (Iced) 20,793; Caramel Macchiato (Iced) 15,027; Matcha Latte (Iced) 13,834")),
+ ("Q4",T("Highest margin Tea 69.47% and Non-Coffee 69.31%; lowest Snack 54.43%; Coffee has the most sales 8,501,928.75 (margin 68.54%).",
+         "margin สูงสุด Tea 69.47% และ Non-Coffee 69.31%; ต่ำสุด Snack 54.43%; Coffee ทำยอดสูงสุด 8,501,928.75 (margin 68.54%)")),
+ ("Q5",T("08:00 is the busiest hour every day (Monday highest, 300,474.15), with a second peak at 12:00-13:00; sales drop clearly after 18:00.",
+         "08:00 เป็นช่วงขายดีสุดทุกวัน (จันทร์สูงสุด 300,474.15) และมี peak รองช่วง 12:00-13:00; หลัง 18:00 ยอดลดลงชัดเจน")),
+ ("Q6",T("Average ticket: Platinum 187.00, Non-member 138.47, Silver 131.85, Gold 124.17.",
+         "average ticket: Platinum 187.00, Non-member 138.47, Silver 131.85, Gold 124.17")),
+ ("Q7",T("PromptPay QR has the most sales, 5,007,481.25; its share grew from 26.02% (Q1 2024) to 40.14% (Q4 2025) while Cash fell from 27.24% to 12.98%.",
+         "PromptPay QR ยอดรวมสูงสุด 5,007,481.25; ส่วนแบ่งเพิ่มจาก 26.02% (Q1 2024) เป็น 40.14% (Q4 2025) ขณะที่ Cash ลดจาก 27.24% เป็น 12.98%")),
+ ("Q8",T("Top seller per store: Siam - Pim Chaiyo 1,477,879.60; Silom - Tanawat Saelim 1,226,224.25; Ladprao - Nattapong Kaewmanee 885,466.90; Ari - Anan Suksawat 860,218.80; Bang Na - Boon Boonma 522,573.90.",
+         "ผู้ขายสูงสุดต่อสาขา: Siam-Pim Chaiyo 1,477,879.60; Silom-Tanawat Saelim 1,226,224.25; Ladprao-Nattapong Kaewmanee 885,466.90; Ari-Anan Suksawat 860,218.80; Bang Na-Boon Boonma 522,573.90")),
+ ("Q9",T("Average daily sales weekday -> weekend: Ari 3,538.76 -> 5,748.57; Siam 5,823.40 -> 6,653.01; Silom 5,968.77 -> 2,750.21; Ladprao 3,603.25 -> 3,689.68; Bang Na 2,755.80 -> 2,468.17 (Bang Na opened 2024-06-01, so it has fewer trading days).",
+         "ยอดเฉลี่ยต่อวัน weekday -> weekend: Ari 3,538.76 -> 5,748.57; Siam 5,823.40 -> 6,653.01; Silom 5,968.77 -> 2,750.21; Ladprao 3,603.25 -> 3,689.68; Bang Na 2,755.80 -> 2,468.17 (Bang Na เปิด 2024-06-01 จึงมีวันขายน้อยกว่า)")),
+ ("Q10",T("Iced outsells hot every month; hot is highest in winter (Dec 2025: hot 3,456 / iced 6,616 cups) and iced is highest in summer (Apr 2025: 8,551 cups).",
+          "Iced ขายได้มากกว่า Hot ทุกเดือน; Hot สูงสุดในฤดูหนาว (ธ.ค. 2025: Hot 3,456 / Iced 6,616 แก้ว) และ Iced สูงสุดในฤดูร้อน (เม.ย. 2025: 8,551 แก้ว)")),
+ ("Q11",T("Every age and gender group (8 groups) ranks Coffee 1st and Tea 2nd.",
+          "ทุกกลุ่มอายุและเพศ (8 กลุ่ม) ชอบ Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2")),
+ ("Q12",T("Delivery share: Bang Na 35.06%, Ladprao 29.74%, Ari 20.28%, Siam 15.11%, Silom 10.36% (Walk-in 65-90%).",
+          "สัดส่วน Delivery: Bang Na 35.06%, Ladprao 29.74%, Ari 20.28%, Siam 15.11%, Silom 10.36% (Walk-in 65-90%)")),
 ],[0.6,5.9])
-doc.add_heading("6 Power BI และบทวิเคราะห์",1)
-para("ไฟล์ Power BI project มีหน้า analysis สำหรับ Q1-Q12 และ semantic model ที่อ้างอิงตาราง coffee_dw สำหรับรายงานนี้ได้สร้างกราฟตรวจสอบจากข้อมูลชุดเดียวกัน พร้อมสรุปเชิงธุรกิจด้านล่าง")
-analysis=[
- ("Q1","ปี 2025 มียอดขายสุทธิ 8.28 ล้านบาท เทียบกับ 7.09 ล้านบาทในปี 2024 เพิ่ม 16.69% และกำไรเพิ่ม 15.95% ควรใช้แผนเติบโตแบบรักษา margin ควบคู่กับการขยายยอดขาย"),
- ("Q2",f"Siam มียอดขายสูงสุด {money(store[1]['net'])} บาท ขณะที่ Bang Na ต่ำสุดตามช่วงเวลาที่เปิดสาขา ควรประเมินยอดขายต่อวันหลังปรับจำนวนวันที่เปิดให้บริการ"),
- ("Q3","Latte Iced เป็นสินค้าที่ขายเป็นจำนวนหน่วยสูงสุดในชุดข้อมูล ตามด้วย Americano Iced และ Thai Tea ควรจัด stock และโปรโมชันให้สอดคล้องกับสินค้ากลุ่มนี้"),
- ("Q4","Tea มี margin สูงสุด 69.47% ใกล้เคียง Non-Coffee 69.31% จึงเหมาะกับการทำ bundle เพื่อเพิ่มยอดต่อบิล โดยต้องติดตามผลกระทบจากส่วนลด"),
- ("Q5","ช่วง 08:00 เป็นช่วงยอดขายเด่นในหลายวัน โดยเฉพาะวันจันทร์และเสาร์ ควรจัดพนักงานและเตรียมวัตถุดิบก่อนช่วง breakfast peak"),
- ("Q6",f"Platinum มี average ticket สูงสุด {money(tier['Platinum']['net']/len(tier['Platinum']['orders']))} บาท ขณะที่ Silver และ Gold ต่ำกว่า ควรออกแบบสิทธิประโยชน์เพื่อเลื่อนระดับสมาชิก"),
- ("Q7","PromptPay QR มียอดขายสูงสุด 5.01 ล้านบาท แสดงโอกาสในการผลักดัน digital payment และทำแคมเปญเฉพาะช่องทางโดยไม่เพิ่มต้นทุนการรับเงินมากเกินไป"),
- ("Q8","ยอดขายของผู้ชนะในแต่ละสาขาใช้เป็น benchmark สำหรับการจัดกะและ coaching ได้ แต่ไม่ควรใช้ยอดขายเดี่ยว ๆ ตัดสินผลงานโดยไม่ควบคุมจำนวนชั่วโมงทำงาน"),
- ("Q9","สาขา Ari มีลักษณะ weekend สูงกว่า weekday ขณะที่ Silom มีลักษณะ weekday เด่นกว่า สะท้อนความต่างระหว่างทำเลสำนักงานกับทำเลคาเฟ่"),
- ("Q10","Iced drinks เด่นขึ้นในเดือนร้อน ขณะที่ Hot drinks มี demand สม่ำเสมอกว่า ควรใช้ฤดูกาลเป็นตัวช่วยวางแผนวัตถุดิบและเมนู"),
- ("Q11","จากผล SQL ทุกกลุ่มอายุและเพศเลือก Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2 ดังนั้นควรใช้ Coffee เป็นสินค้าหลักของแคมเปญสมาชิก และใช้ Tea เป็นตัวเสริม (cross-sell) กับทุกกลุ่ม"),
- ("Q12","Bang Na และ Ladprao มีสัดส่วน Delivery สูงกว่าสาขาอื่น ควรวางแผน packaging และเวลารับออเดอร์แยกตามสาขา")]
-imgs=[assets["q1"],assets["q2"],assets["q3"],assets["q4"],assets["q5"],assets["q6"],assets["q7"],assets["q8"],assets["q9"],assets["q10"],assets["q11"],assets["q12"]]
-for i,((q,text),img) in enumerate(zip(analysis,imgs),1):
-    doc.add_heading(f"{q} ผลวิเคราะห์",2); add_img(img,6.1); para(text)
 
-doc.add_heading("7 ตรวจความพร้อมก่อนส่ง",1)
-table(["รายการ","สถานะล่าสุด","สิ่งที่ต้องทำก่อนส่งจริง"],[("Word report","ปรับปรุงแล้ว","กรอกชื่อและรหัสนักศึกษา; ตรวจชื่อสมาชิกทีม"),("SQL scripts","มีครบ","ได้รันครบและตรวจผลลัพธ์ Q1-Q12 แล้ว (ดู 5.1)"),("Apache Hop","รันผ่านครบ 7 pipelines (Upsert ลง coffee_dw, รันซ้ำได้)","เก็บ screenshot/log row counts จากเครื่องของผู้ส่ง"),("Power BI","PBIP project: หน้า Overview + Q1-Q12 (หน้าละ 2 visual + คำตอบ) เชื่อม MySQL coffee_dw","เปิด refresh model และ export screenshot ของแต่ละหน้า หากอาจารย์ต้องการภาพจาก Power BI โดยตรง"),("Submission package","ไฟล์อยู่ในโฟลเดอร์โครงการ","zip รายงาน, SQL, Hop project และ Power BI ตามรูปแบบที่อาจารย์กำหนด")],[1.5,1.8,3.2])
-para("หมายเหตุ: ตัวเลขในหัวข้อ 5.1 มาจากการรัน ETL และ SQL จริงบน coffee_dw ส่วนกราฟคำนวณจากข้อมูล synthetic seed 42 ชุดเดียวกัน หากมีการเปลี่ยน seed หรือแก้ข้อมูล ตัวเลขผลลัพธ์และบทวิเคราะห์ต้องอัปเดตตาม")
+# ---------------------------------------------------------------- 6 Power BI
+h(1,"6 Power BI and Analysis","Power BI และบทวิเคราะห์")
+bi("The Power BI project has an Overview page and one analysis page for each question Q1-Q12, on a semantic model that imports the coffee_dw tables from MySQL. The charts below are built from the same data, with a business conclusion for each question.",
+   "Power BI project มีหน้า Overview และหน้า analysis สำหรับ Q1-Q12 บน semantic model ที่ดึงตาราง coffee_dw จาก MySQL กราฟด้านล่างสร้างจากข้อมูลชุดเดียวกัน พร้อมสรุปเชิงธุรกิจของแต่ละคำถาม")
+analysis=[
+ ("Q1","Net sales were 8.28 million baht in 2025 against 7.09 million in 2024, up 16.69%, and profit grew 15.95%. Growth should keep the margin while sales expand.",
+       "ปี 2025 มียอดขายสุทธิ 8.28 ล้านบาท เทียบกับ 7.09 ล้านบาทในปี 2024 เพิ่ม 16.69% และกำไรเพิ่ม 15.95% ควรใช้แผนเติบโตแบบรักษา margin ควบคู่กับการขยายยอดขาย"),
+ ("Q2",f"Siam has the highest sales, {money(store[1]['net'])} baht. Bang Na is lowest because it opened later; compare stores on sales per trading day.",
+       f"Siam มียอดขายสูงสุด {money(store[1]['net'])} บาท ขณะที่ Bang Na ต่ำสุดตามช่วงเวลาที่เปิดสาขา ควรประเมินยอดขายต่อวันหลังปรับจำนวนวันที่เปิดให้บริการ"),
+ ("Q3","Latte (Iced) sells the most units, followed by Americano (Iced) and Thai Tea (Iced). Stock and promotions should focus on these products.",
+       "Latte Iced เป็นสินค้าที่ขายเป็นจำนวนหน่วยสูงสุดในชุดข้อมูล ตามด้วย Americano Iced และ Thai Tea ควรจัด stock และโปรโมชันให้สอดคล้องกับสินค้ากลุ่มนี้"),
+ ("Q4","Tea has the highest margin, 69.47%, close to Non-Coffee at 69.31%, so they suit bundles that raise spend per bill. Watch the effect of discounts.",
+       "Tea มี margin สูงสุด 69.47% ใกล้เคียง Non-Coffee 69.31% จึงเหมาะกับการทำ bundle เพื่อเพิ่มยอดต่อบิล โดยต้องติดตามผลกระทบจากส่วนลด"),
+ ("Q5","08:00 is the peak hour on most days, especially Monday and Saturday. Schedule staff and prepare ingredients before the breakfast peak.",
+       "ช่วง 08:00 เป็นช่วงยอดขายเด่นในหลายวัน โดยเฉพาะวันจันทร์และเสาร์ ควรจัดพนักงานและเตรียมวัตถุดิบก่อนช่วง breakfast peak"),
+ ("Q6",f"Platinum has the highest average ticket, {money(tier['Platinum']['net']/len(tier['Platinum']['orders']))} baht, while Silver and Gold are lower. Design benefits that move members up a tier.",
+       f"Platinum มี average ticket สูงสุด {money(tier['Platinum']['net']/len(tier['Platinum']['orders']))} บาท ขณะที่ Silver และ Gold ต่ำกว่า ควรออกแบบสิทธิประโยชน์เพื่อเลื่อนระดับสมาชิก"),
+ ("Q7","PromptPay QR has the most sales, 5.01 million baht. There is room to push digital payment with channel campaigns, without raising payment costs too much.",
+       "PromptPay QR มียอดขายสูงสุด 5.01 ล้านบาท แสดงโอกาสในการผลักดัน digital payment และทำแคมเปญเฉพาะช่องทางโดยไม่เพิ่มต้นทุนการรับเงินมากเกินไป"),
+ ("Q8","The top seller in each store is a benchmark for shift planning and coaching. Sales alone should not judge performance without taking working hours into account.",
+       "ยอดขายของผู้ชนะในแต่ละสาขาใช้เป็น benchmark สำหรับการจัดกะและ coaching ได้ แต่ไม่ควรใช้ยอดขายเดี่ยว ๆ ตัดสินผลงานโดยไม่ควบคุมจำนวนชั่วโมงทำงาน"),
+ ("Q9","Ari sells more at weekends, while Silom sells more on weekdays. This reflects an office area versus a café area.",
+       "สาขา Ari มีลักษณะ weekend สูงกว่า weekday ขณะที่ Silom มีลักษณะ weekday เด่นกว่า สะท้อนความต่างระหว่างทำเลสำนักงานกับทำเลคาเฟ่"),
+ ("Q10","Iced drinks peak in the hot months, and hot drinks rise in winter. Use the season to plan ingredients and the menu.",
+        "Iced drinks เด่นขึ้นในเดือนร้อน ขณะที่ Hot drinks เพิ่มขึ้นในฤดูหนาว ควรใช้ฤดูกาลเป็นตัวช่วยวางแผนวัตถุดิบและเมนู"),
+ ("Q11","In the SQL results every age and gender group ranks Coffee first and Tea second, so Coffee should lead member campaigns, with Tea as the cross-sell for every group.",
+        "จากผล SQL ทุกกลุ่มอายุและเพศเลือก Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2 ดังนั้นควรใช้ Coffee เป็นสินค้าหลักของแคมเปญสมาชิก และใช้ Tea เป็นตัวเสริม (cross-sell) กับทุกกลุ่ม"),
+ ("Q12","Bang Na and Ladprao have a higher delivery share than the other stores. Plan packaging and order-taking time per store.",
+        "Bang Na และ Ladprao มีสัดส่วน Delivery สูงกว่าสาขาอื่น ควรวางแผน packaging และเวลารับออเดอร์แยกตามสาขา")]
+imgs=[assets["q1"],assets["q2"],assets["q3"],assets["q4"],assets["q5"],assets["q6"],assets["q7"],assets["q8"],assets["q9"],assets["q10"],assets["q11"],assets["q12"]]
+for (q,en,th),img in zip(analysis,imgs):
+    h(2,f"{q} Analysis",f"ผลวิเคราะห์ {q}"); add_img(img,6.1); bi(en,th)
+
+# ---------------------------------------------------------------- 7 checklist
+h(1,"7 Pre-submission Checklist","ตรวจความพร้อมก่อนส่ง")
+table([T("Item","รายการ"),T("Status","สถานะล่าสุด"),T("To do before submission","สิ่งที่ต้องทำก่อนส่งจริง")],[
+ ("Word report",T("Updated (English + Thai)","ปรับปรุงแล้ว (อังกฤษ + ไทย)"),T("Fill in name and student ID; check team member names","กรอกชื่อและรหัสนักศึกษา; ตรวจชื่อสมาชิกทีม")),
+ ("SQL scripts",T("Complete","มีครบ"),T("All run; Q1-Q12 results checked (see 5.1)","ได้รันครบและตรวจผลลัพธ์ Q1-Q12 แล้ว (ดู 5.1)")),
+ ("Apache Hop",T("All 7 pipelines run (Table output into coffee_dw, safe to re-run)","รันผ่านครบ 7 pipelines (Table output ลง coffee_dw, รันซ้ำได้)"),T("Keep a screenshot / log of row counts from your own machine","เก็บ screenshot/log row counts จากเครื่องของผู้ส่ง")),
+ ("Power BI",T("PBIP project: Overview + Q1-Q12 pages connected to MySQL coffee_dw","PBIP project: หน้า Overview + Q1-Q12 เชื่อม MySQL coffee_dw"),T("Refresh, save as .pbix, and export page screenshots if the lecturer wants them","Refresh แล้ว save เป็น .pbix และ export screenshot ของแต่ละหน้าหากอาจารย์ต้องการ")),
+ ("Submission package",T("Files are in the submission folder","ไฟล์อยู่ในโฟลเดอร์ submission"),T("Zip the report, SQL, Hop project and Power BI as the lecturer asks","zip รายงาน, SQL, Hop project และ Power BI ตามรูปแบบที่อาจารย์กำหนด"))],[1.5,1.8,3.2])
+bi("Note: the numbers in section 5.1 come from the real ETL and SQL run on coffee_dw. The charts are calculated from the same synthetic data (seed 42). If the seed or the data changes, the results and analysis must be updated.",
+   "หมายเหตุ: ตัวเลขในหัวข้อ 5.1 มาจากการรัน ETL และ SQL จริงบน coffee_dw ส่วนกราฟคำนวณจากข้อมูล synthetic seed 42 ชุดเดียวกัน หากมีการเปลี่ยน seed หรือแก้ข้อมูล ตัวเลขผลลัพธ์และบทวิเคราะห์ต้องอัปเดตตาม")
 
 doc.save(OUT)
 print(OUT)
