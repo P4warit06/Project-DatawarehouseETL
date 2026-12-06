@@ -22,7 +22,7 @@
   <order>
     <hop>
       <from>Read stores</from>
-      <to>Write dim_store</to>
+      <to>Upsert dim_store</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -55,10 +55,10 @@ FROM stores;</sql>
       <yloc>128</yloc>
     </GUI>
   </transform>
-      <transform>
-    <name>Write dim_store</name>
-    <type>TableOutput</type>
-    <description>Insert into coffee_dw.dim_store</description>
+  <transform>
+    <name>Upsert dim_store</name>
+    <type>InsertUpdate</type>
+    <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -67,48 +67,47 @@ FROM stores;</sql>
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
-    <schema>coffee_dw</schema>
-    <table>dim_store</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>store_id</column_name>
-        <stream_name>store_id</stream_name>
-      </field>
-      <field>
-        <column_name>store_name</column_name>
-        <stream_name>store_name</stream_name>
-      </field>
-      <field>
-        <column_name>district</column_name>
-        <stream_name>district</stream_name>
-      </field>
-      <field>
-        <column_name>province</column_name>
-        <stream_name>province</stream_name>
-      </field>
-      <field>
-        <column_name>open_date</column_name>
-        <stream_name>open_date</stream_name>
-      </field>
-    </fields>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_store</table>
+      <key>
+        <name>store_id</name>
+        <field>store_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>store_id</name>
+        <rename>store_id</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>store_name</name>
+        <rename>store_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>district</name>
+        <rename>district</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>province</name>
+        <rename>province</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>open_date</name>
+        <rename>open_date</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <GUI>
       <xloc>368</xloc>
-      <yloc>240</yloc>
+      <yloc>128</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>

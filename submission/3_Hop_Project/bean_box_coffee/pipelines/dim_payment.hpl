@@ -22,7 +22,7 @@
   <order>
     <hop>
       <from>Read payment_methods</from>
-      <to>Write dim_payment</to>
+      <to>Upsert dim_payment</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -53,10 +53,10 @@ FROM payment_methods;</sql>
       <yloc>128</yloc>
     </GUI>
   </transform>
-      <transform>
-    <name>Write dim_payment</name>
-    <type>TableOutput</type>
-    <description>Insert into coffee_dw.dim_payment</description>
+  <transform>
+    <name>Upsert dim_payment</name>
+    <type>InsertUpdate</type>
+    <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -65,40 +65,37 @@ FROM payment_methods;</sql>
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
-    <schema>coffee_dw</schema>
-    <table>dim_payment</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>payment_method_id</column_name>
-        <stream_name>payment_method_id</stream_name>
-      </field>
-      <field>
-        <column_name>method_name</column_name>
-        <stream_name>method_name</stream_name>
-      </field>
-      <field>
-        <column_name>method_type</column_name>
-        <stream_name>method_type</stream_name>
-      </field>
-    </fields>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_payment</table>
+      <key>
+        <name>payment_method_id</name>
+        <field>payment_method_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>payment_method_id</name>
+        <rename>payment_method_id</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>method_name</name>
+        <rename>method_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>method_type</name>
+        <rename>method_type</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <GUI>
-      <xloc>368</xloc>
-      <yloc>240</yloc>
+      <xloc>384</xloc>
+      <yloc>128</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>

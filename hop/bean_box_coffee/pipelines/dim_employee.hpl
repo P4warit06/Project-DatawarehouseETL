@@ -22,7 +22,7 @@
   <order>
     <hop>
       <from>Read employees + stores</from>
-      <to>Write dim_employee</to>
+      <to>Upsert dim_employee</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -56,10 +56,10 @@ INNER JOIN stores s ON e.store_id = s.store_id;</sql>
       <yloc>128</yloc>
     </GUI>
   </transform>
-      <transform>
-    <name>Write dim_employee</name>
-    <type>TableOutput</type>
-    <description>Insert into coffee_dw.dim_employee</description>
+  <transform>
+    <name>Upsert dim_employee</name>
+    <type>InsertUpdate</type>
+    <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
     <copies>1</copies>
@@ -68,48 +68,47 @@ INNER JOIN stores s ON e.store_id = s.store_id;</sql>
       <schema_name/>
     </partitioning>
     <connection>coffee_dw</connection>
-    <schema>coffee_dw</schema>
-    <table>dim_employee</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>employee_id</column_name>
-        <stream_name>employee_id</stream_name>
-      </field>
-      <field>
-        <column_name>full_name</column_name>
-        <stream_name>full_name</stream_name>
-      </field>
-      <field>
-        <column_name>position</column_name>
-        <stream_name>position</stream_name>
-      </field>
-      <field>
-        <column_name>store_name</column_name>
-        <stream_name>store_name</stream_name>
-      </field>
-      <field>
-        <column_name>hire_date</column_name>
-        <stream_name>hire_date</stream_name>
-      </field>
-    </fields>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_employee</table>
+      <key>
+        <name>employee_id</name>
+        <field>employee_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>employee_id</name>
+        <rename>employee_id</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>full_name</name>
+        <rename>full_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>position</name>
+        <rename>position</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>store_name</name>
+        <rename>store_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>hire_date</name>
+        <rename>hire_date</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <GUI>
-      <xloc>368</xloc>
-      <yloc>240</yloc>
+      <xloc>384</xloc>
+      <yloc>128</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>

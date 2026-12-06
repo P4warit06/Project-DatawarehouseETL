@@ -27,12 +27,7 @@
     </hop>
     <hop>
       <from>Compute full_name and age_group</from>
-      <to>Select dim_customer fields</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Select dim_customer fields</from>
-      <to>Write dim_customer</to>
+      <to>Upsert dim_customer</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -127,9 +122,9 @@ if (birth_date != null) {
       <yloc>128</yloc>
     </GUI>
   </transform>
-    <transform>
-    <name>Select dim_customer fields</name>
-    <type>SelectValues</type>
+  <transform>
+    <name>Upsert dim_customer</name>
+    <type>InsertUpdate</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -138,98 +133,58 @@ if (birth_date != null) {
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <fields>
-      <field>
-        <name>customer_id</name>
-      </field>
-      <field>
-        <name>full_name</name>
-      </field>
-      <field>
-        <name>gender</name>
-      </field>
-      <field>
-        <name>birth_date</name>
-      </field>
-      <field>
-        <name>age_group</name>
-      </field>
-      <field>
-        <name>member_tier</name>
-      </field>
-      <field>
-        <name>join_date</name>
-      </field>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <attributes/>
-    <GUI>
-      <xloc>336</xloc>
-      <yloc>240</yloc>
-    </GUI>
-  </transform>
-    <transform>
-    <name>Write dim_customer</name>
-    <type>TableOutput</type>
-    <description>Insert into coffee_dw.dim_customer</description>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
     <connection>coffee_dw</connection>
-    <schema>coffee_dw</schema>
-    <table>dim_customer</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>customer_id</column_name>
-        <stream_name>customer_id</stream_name>
-      </field>
-      <field>
-        <column_name>full_name</column_name>
-        <stream_name>full_name</stream_name>
-      </field>
-      <field>
-        <column_name>gender</column_name>
-        <stream_name>gender</stream_name>
-      </field>
-      <field>
-        <column_name>birth_date</column_name>
-        <stream_name>birth_date</stream_name>
-      </field>
-      <field>
-        <column_name>age_group</column_name>
-        <stream_name>age_group</stream_name>
-      </field>
-      <field>
-        <column_name>member_tier</column_name>
-        <stream_name>member_tier</stream_name>
-      </field>
-      <field>
-        <column_name>join_date</column_name>
-        <stream_name>join_date</stream_name>
-      </field>
-    </fields>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_customer</table>
+      <key>
+        <name>customer_id</name>
+        <field>customer_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>customer_id</name>
+        <rename>customer_id</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>full_name</name>
+        <rename>full_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>gender</name>
+        <rename>gender</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>birth_date</name>
+        <rename>birth_date</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>age_group</name>
+        <rename>age_group</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>member_tier</name>
+        <rename>member_tier</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>join_date</name>
+        <rename>join_date</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <GUI>
       <xloc>544</xloc>
-      <yloc>240</yloc>
+      <yloc>128</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>

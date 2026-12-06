@@ -26,7 +26,7 @@ MySQL 8 source DB → Apache Hop ETL → star schema → Power BI dashboard.
 1. **MySQL 8**: run `sql/01` → `02` → `03`.
 2. **Apache Hop 2.20** ([download](https://hop.apache.org/download/)): add `hop/bean_box_coffee` as a project,
    set variable `DB_PASSWORD` to your MySQL password, run `workflows/load_coffee_dw.hwf`
-   (dims first, then fact). Each pipeline ends with a Table Output step writing straight into `coffee_dw` (no `.sql` dump files).
+   (dims first, then fact). Each pipeline ends with an Insert/Update (upsert) step writing straight into `coffee_dw` (no `.sql` dump files), so re-runs are safe.
 3. Run `sql/04_analytics_queries.sql` on `coffee_dw`.
 4. Open `powerbi/Bean_Box_Coffee_Report.pbix` (or `powerbi/powerbiProj.pbip`) and Refresh.
 

@@ -33,12 +33,7 @@
     </hop>
     <hop>
       <from>Compute date attributes</from>
-      <to>Select dim_date fields</to>
-      <enabled>Y</enabled>
-    </hop>
-    <hop>
-      <from>Select dim_date fields</from>
-      <to>Write dim_date</to>
+      <to>Upsert dim_date</to>
       <enabled>Y</enabled>
     </hop>
   </order>
@@ -239,9 +234,9 @@ if (month_no >= 3 &amp;&amp; month_no &lt;= 5) {
       <yloc>128</yloc>
     </GUI>
   </transform>
-    <transform>
-    <name>Select dim_date fields</name>
-    <type>SelectValues</type>
+  <transform>
+    <name>Upsert dim_date</name>
+    <type>InsertUpdate</type>
     <description/>
     <distribute>Y</distribute>
     <custom_distribution/>
@@ -250,133 +245,83 @@ if (month_no >= 3 &amp;&amp; month_no &lt;= 5) {
       <method>none</method>
       <schema_name/>
     </partitioning>
-    <fields>
-      <field>
-        <name>date_key</name>
-      </field>
-      <field>
-        <name>full_date</name>
-      </field>
-      <field>
-        <name>day_of_month</name>
-      </field>
-      <field>
-        <name>day_name</name>
-      </field>
-      <field>
-        <name>day_of_week</name>
-      </field>
-      <field>
-        <name>is_weekend</name>
-      </field>
-      <field>
-        <name>week_of_year</name>
-      </field>
-      <field>
-        <name>month_no</name>
-      </field>
-      <field>
-        <name>month_name</name>
-      </field>
-      <field>
-        <name>quarter_no</name>
-      </field>
-      <field>
-        <name>year_no</name>
-      </field>
-      <field>
-        <name>season</name>
-      </field>
-      <select_unspecified>N</select_unspecified>
-    </fields>
-    <attributes/>
-    <GUI>
-      <xloc>448</xloc>
-      <yloc>240</yloc>
-    </GUI>
-  </transform>
-    <transform>
-    <name>Write dim_date</name>
-    <type>TableOutput</type>
-    <description>Insert into coffee_dw.dim_date</description>
-    <distribute>Y</distribute>
-    <custom_distribution/>
-    <copies>1</copies>
-    <partitioning>
-      <method>none</method>
-      <schema_name/>
-    </partitioning>
     <connection>coffee_dw</connection>
-    <schema>coffee_dw</schema>
-    <table>dim_date</table>
-    <commit>1000</commit>
-    <truncate>N</truncate>
-    <ignore_errors>N</ignore_errors>
-    <use_batch>Y</use_batch>
-    <specify_fields>Y</specify_fields>
-    <partitioning_enabled>N</partitioning_enabled>
-    <partitioning_field/>
-    <partitioning_daily>N</partitioning_daily>
-    <partitioning_monthly>Y</partitioning_monthly>
-    <tablename_in_field>N</tablename_in_field>
-    <tablename_field/>
-    <tablename_in_table>Y</tablename_in_table>
-    <return_keys>N</return_keys>
-    <return_field/>
-    <fields>
-      <field>
-        <column_name>date_key</column_name>
-        <stream_name>date_key</stream_name>
-      </field>
-      <field>
-        <column_name>full_date</column_name>
-        <stream_name>full_date</stream_name>
-      </field>
-      <field>
-        <column_name>day_of_month</column_name>
-        <stream_name>day_of_month</stream_name>
-      </field>
-      <field>
-        <column_name>day_name</column_name>
-        <stream_name>day_name</stream_name>
-      </field>
-      <field>
-        <column_name>day_of_week</column_name>
-        <stream_name>day_of_week</stream_name>
-      </field>
-      <field>
-        <column_name>is_weekend</column_name>
-        <stream_name>is_weekend</stream_name>
-      </field>
-      <field>
-        <column_name>week_of_year</column_name>
-        <stream_name>week_of_year</stream_name>
-      </field>
-      <field>
-        <column_name>month_no</column_name>
-        <stream_name>month_no</stream_name>
-      </field>
-      <field>
-        <column_name>month_name</column_name>
-        <stream_name>month_name</stream_name>
-      </field>
-      <field>
-        <column_name>quarter_no</column_name>
-        <stream_name>quarter_no</stream_name>
-      </field>
-      <field>
-        <column_name>year_no</column_name>
-        <stream_name>year_no</stream_name>
-      </field>
-      <field>
-        <column_name>season</column_name>
-        <stream_name>season</stream_name>
-      </field>
-    </fields>
+    <commit>500</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema>coffee_dw</schema>
+      <table>dim_date</table>
+      <key>
+        <name>date_key</name>
+        <field>date_key</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>date_key</name>
+        <rename>date_key</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>full_date</name>
+        <rename>full_date</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>day_of_month</name>
+        <rename>day_of_month</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>day_name</name>
+        <rename>day_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>day_of_week</name>
+        <rename>day_of_week</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>is_weekend</name>
+        <rename>is_weekend</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>week_of_year</name>
+        <rename>week_of_year</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>month_no</name>
+        <rename>month_no</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>month_name</name>
+        <rename>month_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>quarter_no</name>
+        <rename>quarter_no</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>year_no</name>
+        <rename>year_no</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>season</name>
+        <rename>season</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
     <attributes/>
     <GUI>
-      <xloc>656</xloc>
-      <yloc>240</yloc>
+      <xloc>640</xloc>
+      <yloc>128</yloc>
     </GUI>
   </transform>
   <transform_error_handling/>
