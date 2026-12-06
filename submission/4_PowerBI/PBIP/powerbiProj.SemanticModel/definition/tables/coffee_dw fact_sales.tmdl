@@ -3,59 +3,45 @@ table 'coffee_dw fact_sales'
 
 	measure 'Net Sales' = SUM('coffee_dw fact_sales'[net_amount])
 		formatString: #,0.00
-		lineageTag: 12542529-ee3d-4bd5-8daa-f645a048fcf2
 
-	measure Profit = SUM('coffee_dw fact_sales'[profit_amount])
+	measure 'Profit' = SUM('coffee_dw fact_sales'[profit_amount])
 		formatString: #,0.00
-		lineageTag: af104837-d59a-4d15-adad-b34bd7cb70ef
 
-	measure Cost = SUM('coffee_dw fact_sales'[cost_amount])
+	measure 'Cost' = SUM('coffee_dw fact_sales'[cost_amount])
 		formatString: #,0.00
-		lineageTag: a141b26a-57f4-470e-b90e-ccbd39056c46
 
 	measure 'Units Sold' = SUM('coffee_dw fact_sales'[quantity])
 		formatString: #,0
-		lineageTag: 30c07ec4-3532-458a-b14b-d570e99cd0d4
 
-	measure Orders = DISTINCTCOUNT('coffee_dw fact_sales'[order_id])
+	measure 'Orders' = DISTINCTCOUNT('coffee_dw fact_sales'[order_id])
 		formatString: #,0
-		lineageTag: 42980aa8-d2aa-42f5-9c0a-4800df9896c9
 
 	measure 'Average Ticket' = DIVIDE([Net Sales], [Orders])
 		formatString: #,0.00
-		lineageTag: 8aa921b8-f4ab-4c54-8e62-06f96e9cdfb7
 
 	measure 'Profit Margin' = DIVIDE([Profit], [Net Sales])
 		formatString: 0.00%
-		lineageTag: 52b9b0dd-60cf-4b83-a37d-f84ca339a5a7
 
 	measure 'Sales per Active Day' = DIVIDE([Net Sales], CALCULATE(DISTINCTCOUNT('coffee_dw fact_sales'[date_key])))
 		formatString: #,0.00
-		lineageTag: 5e10c66d-a502-4145-9b48-0a03c3c5996f
 
 	measure 'Net Sales LY' = VAR y = MAX('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Net Sales], 'coffee_dw dim_date'[year_no] = y - 1)
 		formatString: #,0.00
-		lineageTag: 109a1362-6132-4c4b-9e5c-83a2a66e4d1f
 
 	measure 'Profit LY' = VAR y = MAX('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Profit], 'coffee_dw dim_date'[year_no] = y - 1)
 		formatString: #,0.00
-		lineageTag: 46757c09-3e82-44be-af13-add63a81c28e
 
 	measure 'Sales YoY %' = DIVIDE([Net Sales] - [Net Sales LY], [Net Sales LY])
 		formatString: 0.00%
-		lineageTag: 01c9553e-e409-4da1-87a4-86ed2cc6a84c
 
 	measure 'Profit YoY %' = DIVIDE([Profit] - [Profit LY], [Profit LY])
 		formatString: 0.00%
-		lineageTag: fdb8923a-69d2-4624-b55a-90c2d3207b74
 
 	measure 'Payment Share %' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED('coffee_dw dim_payment')))
 		formatString: 0.00%
-		lineageTag: 97e1ef65-e924-471d-b0ba-56c4269d84e7
 
 	measure 'Channel Share %' = DIVIDE([Net Sales], CALCULATE([Net Sales], ALLSELECTED('coffee_dw fact_sales'[channel])))
 		formatString: 0.00%
-		lineageTag: c052d8c3-b090-4281-b799-9e7d6a26217e
 
 	column sales_key
 		dataType: int64

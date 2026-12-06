@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "answer",
   "position": {
     "x": 20,
     "y": 552,
-    "z": 0,
-    "height": 160,
     "width": 1240,
-    "tabOrder": 3
+    "height": 160,
+    "tabOrder": 3,
+    "z": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Insight",
+                    "value": "คำตอบ / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,8 +30,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "PromptPay QR มียอดสูงสุด 5.01 ล้านบาท และส่วนแบ่งเพิ่มจาก 26.0% (Q1 2024) เป็น 40.1% (Q4 2025) ขณะที่เงินสดลดจาก 27.2% เหลือ 13.0% ",
+                    "value": "PromptPay QR มียอดสูงสุด 5.01 ล้านบาท และส่วนแบ่งเพิ่มจาก 26.0% (Q1 2024) เป็น 40.1% (Q4 2025) ขณะที่เงินสดลดจาก 27.2% เหลือ 13.0% ลูกค้าย้ายไปจ่ายแบบดิจิทัลชัดเจน",
                     "textStyle": {
+                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

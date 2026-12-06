@@ -1,37 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "left",
   "position": {
     "x": 20,
     "y": 72,
-    "z": 0,
-    "height": 470,
     "width": 615,
-    "tabOrder": 1
+    "height": 470,
+    "tabOrder": 1,
+    "z": 0
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "coffee_dw dim_product"
-                    }
-                  },
-                  "Property": "category_name"
-                }
-              },
-              "queryRef": "coffee_dw dim_product.category_name",
-              "nativeQueryRef": "category_name",
-              "active": true
-            }
-          ]
-        },
         "Rows": {
           "projections": [
             {
@@ -46,8 +27,7 @@
                 }
               },
               "queryRef": "coffee_dw dim_customer.age_group",
-              "nativeQueryRef": "age_group",
-              "active": true
+              "nativeQueryRef": "age_group"
             },
             {
               "field": {
@@ -61,8 +41,25 @@
                 }
               },
               "queryRef": "coffee_dw dim_customer.gender",
-              "nativeQueryRef": "gender",
-              "active": false
+              "nativeQueryRef": "gender"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "coffee_dw dim_product"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              },
+              "queryRef": "coffee_dw dim_product.category_name",
+              "nativeQueryRef": "category_name"
             }
           ]
         },

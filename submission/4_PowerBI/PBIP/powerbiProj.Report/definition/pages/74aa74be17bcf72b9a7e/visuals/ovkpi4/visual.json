@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "ovkpi4",
   "position": {
-    "x": 770.33434650455933,
-    "y": 71.975683890577514,
-    "z": 0,
-    "height": 143.95136778115503,
-    "width": 239.27051671732525,
-    "tabOrder": 4
+    "x": 770,
+    "y": 72,
+    "width": 240,
+    "height": 110,
+    "tabOrder": 4,
+    "z": 0
   },
   "visual": {
     "visualType": "card",
@@ -56,23 +56,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2c0d08ca3a706ce8c3e0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw fact_sales"
-              }
-            },
-            "Property": "Average Ticket"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
