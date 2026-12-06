@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Apache Hop: install the client locally, do not commit it
+apache-hop-client*/
+hop/**/output/
+hop/**/audit/
+
+# Power BI project (PBIP) local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+
+# Generated / temp
+build/
+tmp/
+__pycache__/
+*.pyc
+node_modules/
+~$*.docx
+
+# Secrets
+.env
+*.env

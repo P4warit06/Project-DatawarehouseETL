@@ -1,2 +1,0 @@
-environment=development
-max_connections=10

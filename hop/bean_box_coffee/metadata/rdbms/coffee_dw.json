@@ -10,7 +10,7 @@
       "accessType": 0,
       "sshTunnelUsername": "",
       "hostname": "localhost",
-      "password": "Encrypted 2be98afc86aa7a293b949f6228aadfd8e",
+      "password": "${DB_PASSWORD}",
       "pluginName": "MySQL",
       "port": "3306",
       "sshTunnelHost": "",
