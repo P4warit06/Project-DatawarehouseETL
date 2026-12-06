@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": "Answer / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "08:00 เป็นชั่วโมงขายดีที่สุดทุกวัน (จันทร์ 08:00 สูงสุด 300,474 บาท) มี peak รอง 12:00-13:00 หลัง 18:00 ยอดลดลงชัด ควรจัดพนักงานเต็มกะในระยะเวลาช่วง 07:00-09:00 และ 12:00-13:00",
+                    "value": "08:00 is the busiest hour every day (Monday 08:00 highest, 300,474 baht), with a second peak at 12:00–13:00. Sales drop clearly after 18:00. Schedule full shifts for 07:00–09:00 and 12:00–13:00.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }

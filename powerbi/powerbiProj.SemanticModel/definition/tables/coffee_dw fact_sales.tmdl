@@ -4,16 +4,16 @@ table 'coffee_dw fact_sales'
 	measure 'Net Sales' = SUM('coffee_dw fact_sales'[net_amount])
 		formatString: #,0.00
 
-	measure 'Profit' = SUM('coffee_dw fact_sales'[profit_amount])
+	measure Profit = SUM('coffee_dw fact_sales'[profit_amount])
 		formatString: #,0.00
 
-	measure 'Cost' = SUM('coffee_dw fact_sales'[cost_amount])
+	measure Cost = SUM('coffee_dw fact_sales'[cost_amount])
 		formatString: #,0.00
 
 	measure 'Units Sold' = SUM('coffee_dw fact_sales'[quantity])
 		formatString: #,0
 
-	measure 'Orders' = DISTINCTCOUNT('coffee_dw fact_sales'[order_id])
+	measure Orders = DISTINCTCOUNT('coffee_dw fact_sales'[order_id])
 		formatString: #,0
 
 	measure 'Average Ticket' = DIVIDE([Net Sales], [Orders])

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": "Answer / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ยอดเฉลี่ยต่อบิล: Platinum 187.00 บาท สูงสุด, Non-member 138.47, Silver 131.85, Gold 124.17  Gold ต่ำกว่า Non-member ควรออกแบบสิทธิประโยชน์ที่กระตุ้นการซื้อเพิ่มต่อบิลสำหรับ Silver/Gold",
+                    "value": "Average spend per bill: Platinum 187.00 baht (highest), Non-member 138.47, Silver 131.85, Gold 124.17. Gold is below Non-member, so design benefits that encourage Silver/Gold members to buy more per bill.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }

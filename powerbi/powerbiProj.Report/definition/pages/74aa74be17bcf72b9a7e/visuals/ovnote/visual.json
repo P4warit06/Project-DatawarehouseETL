@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ovnote",
   "position": {
-    "x": 20,
-    "y": 532,
-    "width": 1240,
-    "height": 180,
-    "tabOrder": 9,
-    "z": 0
+    "x": 20.571428571428573,
+    "y": 576,
+    "z": 6000,
+    "height": 135.52941176470588,
+    "width": 1239.1260504201682,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "สรุปภาพรวม",
+                    "value": "Overview summary",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "13pt"
@@ -30,9 +30,8 @@
               {
                 "textRuns": [
                   {
-                    "value": "ยอดขายรวม 2 ปี 15.37 ล้านบาท จาก 112,398 บิล (188,921 รายการ) กำไร 10.31 ล้านบาท (margin 67%) ปี 2025 โต 16.69% จากปี 2024",
+                    "value": "Total sales over 2 years: 15.37M baht from 112,398 bills (188,921 lines). Profit 10.31M baht (margin 67%). 2025 grew 16.69% from 2024.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }
@@ -41,11 +40,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "หน้า Q1-Q12 ตอบคำถามธุรกิจแต่ละข้อ พร้อมกราฟและข้อสรุปจากผล SQL (sql/04_analytics_queries.sql)",
-                    "textStyle": {
-                      "fontWeight": "normal",
-                      "fontSize": "11pt"
-                    }
+                    "value": ""
                   }
                 ]
               }

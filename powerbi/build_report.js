@@ -1,5 +1,7 @@
 // Builds the Power BI project (PBIP) report pages and semantic-model measures for Q1-Q12.
 // Run: node powerbi/build_report.js   (safe to re-run: it rewrites the generated pages)
+// NOTE: the PBIP in this repo was later opened and saved in Power BI Desktop (layout, filters, schema 2.15).
+// Re-running this script replaces those Desktop edits with the generated pages; only do it to start over.
 // Then open powerbi/powerbiProj.pbip in Power BI Desktop, Refresh (MySQL localhost / coffee_dw),
 // and File > Save As > Bean_Box_Coffee_Report.pbix.
 const fs = require('fs');
@@ -151,26 +153,26 @@ const POS = {
 };
 
 // ---------------------------------------------------------------- pages
-// answer text = results of sql/04_analytics_queries.sql on the loaded coffee_dw
+// answer text = results of sql/04_analytics_queries.sql on the loaded coffee_dw (English)
 const PAGES = [
   {
     id: 'bbq01analysis', label: 'Q1 Monthly sales & YoY',
-    q: 'Q1: ยอดขายและกำไรรายเดือนเป็นอย่างไร ปี 2025 โตจาก 2024 กี่ %',
-    a: 'ยอดขายสุทธิ 2024 = 7.09 ล้าน → 2025 = 8.28 ล้านบาท (+16.69%) กำไร +15.95% การเติบโตรายเดือนสูงราว 27% ช่วง ม.ค.-พ.ค. 2025 แล้วชะลอเหลือราว 10% ช่วงปลายปี ธ.ค. เป็นเดือนขายดีที่สุดทั้งสองปี',
+    q: 'Q1: What are monthly sales and profit, and how much did 2025 grow from 2024?',
+    a: 'Net sales 2024 = 7.09M → 2025 = 8.28M baht (+16.69%), profit +15.95%. Monthly growth was about 27% in Jan–May 2025 and slowed to about 10% by year-end. December is the best month in both years.',
     left: chart('lineChart', 'Net Sales by month (2024 vs 2025)', { Category: [C(DATE, 'month_name')], Series: [C(DATE, 'year_no')], Y: [M('Net Sales')] }),
     right: chart('tableEx', 'Annual sales, profit and YoY growth', { Values: [C(DATE, 'year_no'), M('Net Sales'), M('Profit'), M('Sales YoY %'), M('Profit YoY %')] }),
   },
   {
     id: 'bbq02analysis', label: 'Q2 Store performance',
-    q: 'Q2: สาขาไหนทำยอดขายและกำไรสูงสุด / ต่ำสุด',
-    a: 'Siam สูงสุด 4.43 ล้านบาท (กำไร 2.97 ล้าน) ตามด้วย Silom 3.69 ล้าน Bang Na ต่ำสุด 1.55 ล้าน (เปิด มิ.ย. 2024) margin ทุกสาขาราว 67% จึงต่างกันที่ปริมาณขาย ไม่ใช่ราคา/ต้นทุน',
+    q: 'Q2: Which store has the highest and lowest sales and profit?',
+    a: 'Siam is highest at 4.43M baht (profit 2.97M), followed by Silom at 3.69M. Bang Na is lowest at 1.55M (opened Jun 2024). Margin is about 67% at every store, so stores differ in sales volume, not in price or cost.',
     left: chart('clusteredBarChart', 'Net Sales and Profit by store', { Category: [C(STORE, 'store_name')], Y: [M('Net Sales'), M('Profit')] }, M('Net Sales')),
     right: chart('tableEx', 'Store summary', { Values: [C(STORE, 'store_name'), M('Orders'), M('Net Sales'), M('Profit'), M('Profit Margin')] }, M('Net Sales')),
   },
   {
     id: 'bbq03analysis', label: 'Q3 Top 10 products',
-    q: 'Q3: สินค้า Top 10 ที่ขายดีที่สุด (จำนวนแก้ว และยอดเงิน)',
-    a: 'Latte (Iced) ขายดีที่สุด 29,992 แก้ว / 2.18 ล้านบาท ตามด้วย Americano (Iced) 25,553 แก้ว และ Thai Tea (Iced) 20,793 แก้ว เมนูเย็นครอง Top 6 ควรเตรียมวัตถุดิบและโปรโมชันเน้นกลุ่มนี้',
+    q: 'Q3: What are the top 10 best-selling products (cups and value)?',
+    a: 'Latte (Iced) sells the most: 29,992 cups / 2.18M baht, followed by Americano (Iced) 25,553 cups and Thai Tea (Iced) 20,793 cups. Iced drinks take the top 6, so ingredients and promotions should focus on this group.',
     left: chart('clusteredBarChart', 'Top 10 products by units sold', { Category: [C(PRODUCT, 'Product Label')], Y: [M('Units Sold')] }, M('Units Sold')),
     leftExtra: { filterConfig: equals(PRODUCT, 'Top 10 Product', 'Yes') },
     right: chart('tableEx', 'Top 10 products: units and net sales', { Values: [C(PRODUCT, 'Product Label'), C(PRODUCT, 'category_name'), M('Units Sold'), M('Net Sales')] }, M('Units Sold')),
@@ -178,64 +180,64 @@ const PAGES = [
   },
   {
     id: 'bbq04analysis', label: 'Q4 Category margin',
-    q: 'Q4: หมวดสินค้าไหนมีอัตรากำไร (margin %) สูงสุด',
-    a: 'Tea มี margin สูงสุด 69.47% ใกล้เคียง Non-Coffee 69.31% Coffee 68.54% แต่ทำยอดเงินมากที่สุด 8.50 ล้านบาท Snack ต่ำสุด 54.43% ควรใช้ Tea/Non-Coffee ทำ bundle เพิ่มกำไร',
+    q: 'Q4: Which product category has the highest profit margin (%)?',
+    a: 'Tea has the highest margin at 69.47%, close to Non-Coffee at 69.31%. Coffee (68.54%) brings in the most money, 8.50M baht. Snack is lowest at 54.43%. Use Tea/Non-Coffee in bundles to raise profit.',
     left: chart('clusteredColumnChart', 'Profit margin by category', { Category: [C(PRODUCT, 'category_name')], Y: [M('Profit Margin')] }, M('Profit Margin')),
     right: chart('tableEx', 'Category sales, cost and profit', { Values: [C(PRODUCT, 'category_name'), M('Units Sold'), M('Net Sales'), M('Cost'), M('Profit'), M('Profit Margin')] }, M('Profit Margin')),
   },
   {
     id: 'bbq05analysis', label: 'Q5 Busy hours & days',
-    q: 'Q5: ช่วงเวลาไหนของวัน และวันไหนของสัปดาห์ขายดีที่สุด (ใช้จัดกะพนักงาน)',
-    a: '08:00 เป็นชั่วโมงขายดีที่สุดทุกวัน (จันทร์ 08:00 สูงสุด 300,474 บาท) มี peak รอง 12:00-13:00 หลัง 18:00 ยอดลดลงชัด ควรจัดพนักงานเต็มกะช่วง 07:00-09:00 และ 12:00-13:00',
+    q: 'Q5: Which hours and weekdays sell best (for staff scheduling)?',
+    a: '08:00 is the busiest hour every day (Monday 08:00 highest, 300,474 baht), with a second peak at 12:00–13:00. Sales drop clearly after 18:00. Schedule full shifts for 07:00–09:00 and 12:00–13:00.',
     left: chart('clusteredColumnChart', 'Orders by hour of day', { Category: [C(FACT, 'Order Hour')], Y: [M('Orders')] }, C(FACT, 'Order Hour'), false),
     right: chart('pivotTable', 'Net Sales by day of week x hour', { Rows: [C(DATE, 'day_name')], Columns: [C(FACT, 'order_hour')], Values: [M('Net Sales')] }),
   },
   {
     id: 'bbq06analysis', label: 'Q6 Member tier ticket',
-    q: 'Q6: ลูกค้าสมาชิกแต่ละระดับ vs ลูกค้าทั่วไป ใช้จ่ายต่อบิลเฉลี่ยต่างกันเท่าไร',
-    a: 'ยอดเฉลี่ยต่อบิล: Platinum 187.00 บาท สูงสุด, Non-member 138.47, Silver 131.85, Gold 124.17 Gold ต่ำกว่า Non-member จึงควรออกแบบสิทธิประโยชน์ที่กระตุ้นการซื้อเพิ่มต่อบิลสำหรับ Silver/Gold',
+    q: 'Q6: How does spend per bill differ between member tiers and non-members?',
+    a: 'Average spend per bill: Platinum 187.00 baht (highest), Non-member 138.47, Silver 131.85, Gold 124.17. Gold is below Non-member, so design benefits that encourage Silver/Gold members to buy more per bill.',
     left: chart('clusteredColumnChart', 'Average ticket by member tier', { Category: [C(CUSTOMER, 'member_tier')], Y: [M('Average Ticket')] }, M('Average Ticket')),
     right: chart('tableEx', 'Orders, sales and average ticket by tier', { Values: [C(CUSTOMER, 'member_tier'), M('Orders'), M('Net Sales'), M('Average Ticket')] }, M('Average Ticket')),
   },
   {
     id: 'bbq07analysis', label: 'Q7 Payment methods',
-    q: 'Q7: ลูกค้าจ่ายเงินช่องทางไหนมากที่สุด และสัดส่วนเปลี่ยนไปอย่างไรตามเวลา',
-    a: 'PromptPay QR มียอดสูงสุด 5.01 ล้านบาท และส่วนแบ่งเพิ่มจาก 26.0% (Q1 2024) เป็น 40.1% (Q4 2025) ขณะที่เงินสดลดจาก 27.2% เหลือ 13.0% ลูกค้าย้ายไปจ่ายแบบดิจิทัลชัดเจน',
+    q: 'Q7: Which payment method do customers use most, and how does the mix change over time?',
+    a: 'PromptPay QR has the most sales, 5.01M baht, and its share grew from 26.0% (Q1 2024) to 40.1% (Q4 2025), while cash fell from 27.2% to 13.0%. Customers are clearly moving to digital payment.',
     left: chart('hundredPercentStackedColumnChart', 'Payment share by quarter', { Category: [C(DATE, 'Year Quarter')], Series: [C(PAYMENT, 'method_name')], Y: [M('Net Sales')] }, C(DATE, 'Year Quarter'), false),
     right: chart('clusteredBarChart', 'Net Sales by payment method', { Category: [C(PAYMENT, 'method_name')], Y: [M('Net Sales')] }, M('Net Sales')),
   },
   {
     id: 'bbq08analysis', label: 'Q8 Top employee per store',
-    q: 'Q8: พนักงานคนไหนขายได้มากที่สุดในแต่ละสาขา',
-    a: 'ผู้ขายสูงสุดแต่ละสาขา: Siam – Pim Chaiyo 1.48 ล้าน, Silom – Tanawat Saelim 1.23 ล้าน, Ladprao – Nattapong Kaewmanee 0.89 ล้าน, Ari – Anan Suksawat 0.86 ล้าน, Bang Na – Boon Boonma 0.52 ล้านบาท',
+    q: 'Q8: Which employee sells the most in each store?',
+    a: 'Top seller in each store: Siam – Pim Chaiyo 1.48M, Silom – Tanawat Saelim 1.23M, Ladprao – Nattapong Kaewmanee 0.89M, Ari – Anan Suksawat 0.86M, Bang Na – Boon Boonma 0.52M baht.',
     left: chart('pivotTable', 'Net Sales by store and employee', { Rows: [C(EMPLOYEE, 'store_name'), C(EMPLOYEE, 'full_name')], Values: [M('Net Sales'), M('Orders')] }, M('Net Sales')),
     right: chart('clusteredBarChart', 'Employee net sales (all stores)', { Category: [C(EMPLOYEE, 'full_name')], Y: [M('Net Sales')] }, M('Net Sales')),
   },
   {
     id: 'bbq09analysis', label: 'Q9 Weekday vs weekend',
-    q: 'Q9: วันธรรมดา vs วันหยุดสุดสัปดาห์ แต่ละสาขาขายต่างกันอย่างไร',
-    a: 'ยอดขายเฉลี่ยต่อวัน (weekday → weekend): Ari 3,539 → 5,749 และ Siam 5,823 → 6,653 ขายดีวันหยุด, Silom 5,969 → 2,750 ตกครึ่งในวันหยุด (ย่านสำนักงาน), Ladprao และ Bang Na ใกล้เคียงกัน',
+    q: 'Q9: How do weekday and weekend sales differ by store?',
+    a: 'Average daily sales (weekday → weekend): Ari 3,539 → 5,749 and Siam 5,823 → 6,653 sell more at weekends; Silom 5,969 → 2,750 falls by half at weekends (office area); Ladprao and Bang Na are about the same.',
     left: chart('clusteredColumnChart', 'Average daily sales: weekday vs weekend', { Category: [C(STORE, 'store_name')], Series: [C(DATE, 'Day Type')], Y: [M('Sales per Active Day')] }),
     right: chart('pivotTable', 'Store x day type', { Rows: [C(STORE, 'store_name')], Columns: [C(DATE, 'Day Type')], Values: [M('Sales per Active Day'), M('Orders')] }),
   },
   {
     id: 'bbq10analysis', label: 'Q10 Iced vs hot',
-    q: 'Q10: เครื่องดื่มเย็น vs ร้อน ขายต่างกันตามเดือน/ฤดูอย่างไร',
-    a: 'เครื่องดื่มเย็นขายมากกว่าร้อนทุกเดือน สูงสุดช่วงหน้าร้อน (เม.ย. 2025: 8,551 แก้ว) เครื่องดื่มร้อนเพิ่มขึ้นช่วงหน้าหนาว (ธ.ค. 2025: 3,456 แก้ว) ควรปรับสต็อกน้ำแข็ง/เมนูร้อนตามฤดู',
+    q: 'Q10: How do iced and hot drink sales differ by month and season?',
+    a: 'Iced drinks outsell hot drinks every month, peaking in summer (Apr 2025: 8,551 cups). Hot drinks rise in winter (Dec 2025: 3,456 cups). Adjust ice stock and the hot menu by season.',
     left: chart('lineChart', 'Units sold by month: hot vs iced', { Category: [C(DATE, 'month_name')], Series: [C(PRODUCT, 'temperature')], Y: [M('Units Sold')] }),
     right: chart('clusteredColumnChart', 'Units sold by season', { Category: [C(DATE, 'season')], Series: [C(PRODUCT, 'temperature')], Y: [M('Units Sold')] }),
   },
   {
     id: 'bbq11analysis', label: 'Q11 Customer preference',
-    q: 'Q11: กลุ่มอายุ/เพศของสมาชิก ชอบหมวดสินค้าไหน',
-    a: 'ทุกกลุ่มอายุและเพศ (8 กลุ่ม) เลือก Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2 ควรใช้ Coffee เป็นสินค้าหลักของแคมเปญสมาชิก และใช้ Tea เป็นสินค้า cross-sell (กลุ่ม Unknown = ลูกค้าทั่วไปที่ไม่ใช่สมาชิก)',
+    q: 'Q11: Which product category does each member age/gender group prefer?',
+    a: 'All 8 age and gender groups rank Coffee 1st and Tea 2nd. Use Coffee as the main product of member campaigns and Tea as the cross-sell (Unknown = non-member walk-in customers).',
     left: chart('pivotTable', 'Units sold: age group / gender x category', { Rows: [C(CUSTOMER, 'age_group'), C(CUSTOMER, 'gender')], Columns: [C(PRODUCT, 'category_name')], Values: [M('Units Sold')] }),
     right: chart('clusteredBarChart', 'Units sold by age group and category', { Category: [C(CUSTOMER, 'age_group')], Series: [C(PRODUCT, 'category_name')], Y: [M('Units Sold')] }),
   },
   {
     id: 'bbq12analysis', label: 'Q12 Delivery vs walk-in',
-    q: 'Q12: ยอดขายเดลิเวอรีเทียบหน้าร้าน แต่ละสาขาเป็นเท่าไร',
-    a: 'หน้าร้านเป็นยอดหลัก 65-90% สัดส่วน Delivery สูงสุดที่ Bang Na 35.1% และ Ladprao 29.7% ต่ำสุดที่ Silom 10.4% ควรวางแผน packaging และคนรับออเดอร์ delivery แยกตามสาขา',
+    q: 'Q12: How do delivery and walk-in sales compare in each store?',
+    a: 'Walk-in is the main channel at 65–90% of sales. Delivery share is highest at Bang Na (35.1%) and Ladprao (29.7%) and lowest at Silom (10.4%). Plan packaging and delivery order staff per store.',
     left: chart('hundredPercentStackedBarChart', 'Channel share by store', { Category: [C(STORE, 'store_name')], Series: [C(FACT, 'channel')], Y: [M('Net Sales')] }),
     right: chart('pivotTable', 'Net Sales and share by store x channel', { Rows: [C(STORE, 'store_name')], Columns: [C(FACT, 'channel')], Values: [M('Net Sales'), M('Channel Share %')] }),
   },
@@ -271,9 +273,8 @@ function buildPages() {
     container('ovstore', { x: 860, y: 192, width: 400, height: 330, tabOrder: 8 },
       chart('clusteredBarChart', 'Net Sales by store', { Category: [C(STORE, 'store_name')], Y: [M('Net Sales')] }, M('Net Sales'))),
     container('ovnote', { x: 20, y: 532, width: 1240, height: 180, tabOrder: 9 }, textbox([
-      { text: 'สรุปภาพรวม', bold: true, size: 13 },
-      { text: 'ยอดขายรวม 2 ปี 15.37 ล้านบาท จาก 112,398 บิล (188,921 รายการ) กำไร 10.31 ล้านบาท (margin 67%) ปี 2025 โต 16.69% จากปี 2024', size: 11 },
-      { text: 'หน้า Q1-Q12 ตอบคำถามธุรกิจแต่ละข้อ พร้อมกราฟและข้อสรุปจากผล SQL (sql/04_analytics_queries.sql)', size: 11 },
+      { text: 'Overview summary', bold: true, size: 13 },
+      { text: 'Total sales over 2 years: 15.37M baht from 112,398 bills (188,921 lines). Profit 10.31M baht (margin 67%). 2025 grew 16.69% from 2024.', size: 11 },
     ])),
   ];
   writePage(ov, 'Overview', visuals);
@@ -283,7 +284,7 @@ function buildPages() {
       container('title', POS.title, textbox([{ text: p.q, bold: true, size: 16 }])),
       container('left', POS.left, p.left, p.leftExtra || {}),
       container('right', POS.right, p.right, p.rightExtra || {}),
-      container('answer', POS.answer, textbox([{ text: 'คำตอบ / Insight', bold: true, size: 12 }, { text: p.a, size: 11 }])),
+      container('answer', POS.answer, textbox([{ text: 'Answer / Insight', bold: true, size: 12 }, { text: p.a, size: 11 }])),
     ]);
   }
 

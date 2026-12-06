@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q8: พนักงานคนไหนขายได้มากที่สุดในแต่ละสาขา",
+                    "value": "Q8: Which employee sells the most in each store?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

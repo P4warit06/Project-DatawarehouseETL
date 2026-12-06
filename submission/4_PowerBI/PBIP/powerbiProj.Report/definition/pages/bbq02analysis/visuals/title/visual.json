@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q2: สาขาไหนทำยอดขายและกำไรสูงสุด / ต่ำสุด",
+                    "value": "Q2: Which store has the highest and lowest sales and profit?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

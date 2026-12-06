@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q11: กลุ่มอายุ/เพศของสมาชิก ชอบหมวดสินค้าไหน",
+                    "value": "Q11: Which product category does each member age/gender group prefer?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

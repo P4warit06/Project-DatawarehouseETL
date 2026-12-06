@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": " Insight",
+                    "value": "Answer / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ยอดขายสุทธิ 2024 = 7.09 ล้าน → 2025 = 8.28 ล้านบาท (+16.69%) กำไร +15.95% การเติบโตรายเดือนสูงราว 27% ช่วง ม.ค.-พ.ค. 2025 แล้วชะลอเหลือราว 10% ช่วงปลายปี ธ.ค. เป็นเดือนขายดีที่สุดทั้งสองปี",
+                    "value": "Net sales 2024 = 7.09M → 2025 = 8.28M baht (+16.69%), profit +15.95%. Monthly growth was about 27% in Jan–May 2025 and slowed to about 10% by year-end. December is the best month in both years.",
                     "textStyle": {
                       "fontSize": "11pt"
                     }

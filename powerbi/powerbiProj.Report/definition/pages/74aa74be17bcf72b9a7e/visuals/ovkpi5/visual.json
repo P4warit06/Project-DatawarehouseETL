@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ovkpi5",
   "position": {
-    "x": 1020,
-    "y": 72,
-    "width": 240,
-    "height": 110,
-    "tabOrder": 5,
-    "z": 0
+    "x": 1020.1008403361345,
+    "y": 72.605042016806721,
+    "z": 4000,
+    "height": 131.89915966386556,
+    "width": 239.59663865546219,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -56,5 +56,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fa0a817be1616bcf0658",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Profit Margin"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

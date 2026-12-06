@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q3: สินค้า Top 10 ที่ขายดีที่สุด (จำนวนแก้ว และยอดเงิน)",
+                    "value": "Q3: What are the top 10 best-selling products (cups and value)?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

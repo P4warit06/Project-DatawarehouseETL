@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q9: วันธรรมดา vs วันหยุดสุดสัปดาห์ แต่ละสาขาขายต่างกันอย่างไร",
+                    "value": "Q9: How do weekday and weekend sales differ by store?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

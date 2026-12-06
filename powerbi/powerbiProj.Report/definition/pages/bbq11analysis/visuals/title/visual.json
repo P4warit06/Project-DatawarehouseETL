@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "title",
   "position": {
     "x": 20,
     "y": 8,
-    "width": 1240,
+    "z": 3000,
     "height": 56,
-    "z": 0,
+    "width": 1240,
     "tabOrder": 0
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q11: กลุ่มอายุ/เพศของสมาชิก ชอบหมวดสินค้าไหน",
+                    "value": "Q11: Which product category does each member age/gender group prefer?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

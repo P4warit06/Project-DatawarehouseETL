@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "answer",
   "position": {
     "x": 20,
     "y": 552,
-    "width": 1240,
+    "z": 0,
     "height": 160,
-    "tabOrder": 3,
-    "z": 0
+    "width": 1240,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": "Answer / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,9 +30,8 @@
               {
                 "textRuns": [
                   {
-                    "value": "Siam สูงสุด 4.43 ล้านบาท (กำไร 2.97 ล้าน) ตามด้วย Silom 3.69 ล้าน Bang Na ต่ำสุด 1.55 ล้าน (เปิด มิ.ย. 2024) margin ทุกสาขาราว 67% จึงต่างกันที่ปริมาณขาย ไม่ใช่ราคา/ต้นทุน",
+                    "value": "Siam is highest at 4.43M baht (profit 2.97M), followed by Silom at 3.69M. Bang Na is lowest at 1.55M (opened Jun 2024). Margin is about 67% at every store, so stores differ in sales volume, not in price or cost.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

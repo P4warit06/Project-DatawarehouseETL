@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": "Answer / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "PromptPay QR มียอดสูงสุด 5.01 ล้านบาท และส่วนแบ่งเพิ่มจาก 26.0% (Q1 2024) เป็น 40.1% (Q4 2025) ขณะที่เงินสดลดจาก 27.2% เหลือ 13.0% ลูกค้าย้ายไปจ่ายแบบดิจิทัลชัดเจน",
+                    "value": "PromptPay QR has the most sales, 5.01M baht, and its share grew from 26.0% (Q1 2024) to 40.1% (Q4 2025), while cash fell from 27.2% to 13.0%. Customers are clearly moving to digital payment.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "11pt"

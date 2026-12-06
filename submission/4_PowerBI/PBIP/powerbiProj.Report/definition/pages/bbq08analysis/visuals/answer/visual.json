@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": "Answer / Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "ผู้ขายสูงสุดแต่ละสาขา: Siam – Pim Chaiyo 1.48 ล้าน, Silom – Tanawat Saelim 1.23 ล้าน, Ladprao – Nattapong Kaewmanee 0.89 ล้าน, Ari – Anan Suksawat 0.86 ล้าน, Bang Na – Boon Boonma 0.52 ล้านบาท",
+                    "value": "Top seller in each store: Siam – Pim Chaiyo 1.48M, Silom – Tanawat Saelim 1.23M, Ladprao – Nattapong Kaewmanee 0.89M, Ari – Anan Suksawat 0.86M, Bang Na – Boon Boonma 0.52M baht.",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "11pt"
