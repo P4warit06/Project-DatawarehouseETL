@@ -291,6 +291,22 @@ table(["Table","Columns","Meaning"],dict_rows,[1.2,3.0,2.3])
 doc.add_heading("5 SQL Statements และผลลัพธ์",1)
 para("ไฟล์ sql/04_analytics_queries.sql มี query Q1-Q12 ครบตามคำถาม ในรายงานฉบับนี้เพิ่มผลลัพธ์สรุปจากข้อมูล seed 42 เพื่อให้ผู้อ่านตรวจสอบข้อสรุปได้ทันที")
 table(["Check","Result"],[("Source orders",f"{len(orders):,} bills"),("Source order lines",f"{len(items):,} rows"),("Customers",f"{len(customers):,} members"),("Date dimension","731 dates from 2024-01-01 to 2025-12-31"),("Annual sales 2024",money(annual[2024]["net"])),("Annual sales 2025",money(annual[2025]["net"])),("Annual sales growth","16.69%"),("Annual profit growth","15.95%")],[2.2,4.3])
+doc.add_heading("5.1 ผลลัพธ์จากการรันจริงบน coffee_dw",2)
+para("ผลลัพธ์ด้านล่างได้จากการรัน Apache Hop workflow load_coffee_dw (7 pipelines สำเร็จทั้งหมด) แล้วรัน sql/04_analytics_queries.sql บนฐานข้อมูล coffee_dw โดยตรง ผลโหลด: dim_date 731, dim_store 5, dim_product 20, dim_customer 1,501, dim_employee 25, dim_payment 5, fact_sales 188,921 แถว (ตรงกับ order_items ต้นทาง) และรัน workflow ซ้ำแล้วจำนวนแถวเท่าเดิม")
+table(["Q","ผลลัพธ์จาก SQL"],[
+ ("Q1","ยอดขายสุทธิ 2024 = 7,092,987.55 และ 2025 = 8,276,479.10 (+16.69%); กำไร 4,776,558.55 -> 5,538,309.10 (+15.95%); การเติบโตรายเดือนราว 27% ช่วง ม.ค.-พ.ค. 2025 และชะลอเหลือราว 10% ในเดือน ธ.ค."),
+ ("Q2","Siam สูงสุด 4,429,463.60 (กำไร 2,972,983.60); Bang Na ต่ำสุด 1,547,863.35; margin ราว 67% ทุกสาขา"),
+ ("Q3","Latte (Iced) 29,992 แก้ว / 2,181,255.00; Americano (Iced) 25,553; Thai Tea (Iced) 20,793; Caramel Macchiato (Iced) 15,027; Matcha Latte (Iced) 13,834"),
+ ("Q4","margin สูงสุด Tea 69.47% และ Non-Coffee 69.31%; ต่ำสุด Snack 54.43%; Coffee ทำยอดสูงสุด 8,501,928.75 (margin 68.54%)"),
+ ("Q5","08:00 เป็นช่วงขายดีสุดทุกวัน (จันทร์สูงสุด 300,474.15) และมี peak รองช่วง 12:00-13:00; หลัง 18:00 ยอดลดลงชัดเจน"),
+ ("Q6","average ticket: Platinum 187.00, Non-member 138.47, Silver 131.85, Gold 124.17"),
+ ("Q7","PromptPay QR ยอดรวมสูงสุด 5,007,481.25; ส่วนแบ่งเพิ่มจาก 26.02% (Q1 2024) เป็น 40.14% (Q4 2025) ขณะที่ Cash ลดจาก 27.24% เป็น 12.98%"),
+ ("Q8","ผู้ขายสูงสุดต่อสาขา: Siam-Pim Chaiyo 1,477,879.60; Silom-Tanawat Saelim 1,226,224.25; Ladprao-Nattapong Kaewmanee 885,466.90; Ari-Anan Suksawat 860,218.80; Bang Na-Boon Boonma 522,573.90"),
+ ("Q9","ยอดเฉลี่ยต่อวัน weekday -> weekend: Ari 3,538.76 -> 5,748.57; Siam 5,823.40 -> 6,653.01; Silom 5,968.77 -> 2,750.21; Ladprao 3,603.25 -> 3,689.68; Bang Na 2,755.80 -> 2,468.17 (Bang Na เปิด 2024-06-01 จึงมีวันขายน้อยกว่า)"),
+ ("Q10","Iced ขายได้มากกว่า Hot ทุกเดือน; Hot สูงสุดในฤดูหนาว (ธ.ค. 2025: Hot 3,456 / Iced 6,616 แก้ว) และ Iced สูงสุดในฤดูร้อน (เม.ย. 2025: 8,551 แก้ว)"),
+ ("Q11","ทุกกลุ่มอายุและเพศ (8 กลุ่ม) ชอบ Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2"),
+ ("Q12","สัดส่วน Delivery: Bang Na 35.06%, Ladprao 29.74%, Ari 20.28%, Siam 15.11%, Silom 10.36% (Walk-in 65-90%)"),
+],[0.6,5.9])
 doc.add_heading("6 Power BI และบทวิเคราะห์",1)
 para("ไฟล์ Power BI project มีหน้า analysis สำหรับ Q1-Q12 และ semantic model ที่อ้างอิงตาราง coffee_dw สำหรับรายงานนี้ได้สร้างกราฟตรวจสอบจากข้อมูลชุดเดียวกัน พร้อมสรุปเชิงธุรกิจด้านล่าง")
 analysis=[
@@ -304,15 +320,15 @@ analysis=[
  ("Q8","ยอดขายของผู้ชนะในแต่ละสาขาใช้เป็น benchmark สำหรับการจัดกะและ coaching ได้ แต่ไม่ควรใช้ยอดขายเดี่ยว ๆ ตัดสินผลงานโดยไม่ควบคุมจำนวนชั่วโมงทำงาน"),
  ("Q9","สาขา Ari มีลักษณะ weekend สูงกว่า weekday ขณะที่ Silom มีลักษณะ weekday เด่นกว่า สะท้อนความต่างระหว่างทำเลสำนักงานกับทำเลคาเฟ่"),
  ("Q10","Iced drinks เด่นขึ้นในเดือนร้อน ขณะที่ Hot drinks มี demand สม่ำเสมอกว่า ควรใช้ฤดูกาลเป็นตัวช่วยวางแผนวัตถุดิบและเมนู"),
- ("Q11","กลุ่มสมาชิกอายุน้อยมีแนวโน้มเลือก Tea และ Non-Coffee มากขึ้นตามกติกาการสร้างข้อมูล ควรทดสอบแคมเปญเมนูหวานหรือชาผลไม้กับกลุ่มนี้"),
+ ("Q11","จากผล SQL ทุกกลุ่มอายุและเพศเลือก Coffee เป็นอันดับ 1 และ Tea เป็นอันดับ 2 ดังนั้นควรใช้ Coffee เป็นสินค้าหลักของแคมเปญสมาชิก และใช้ Tea เป็นตัวเสริม (cross-sell) กับทุกกลุ่ม"),
  ("Q12","Bang Na และ Ladprao มีสัดส่วน Delivery สูงกว่าสาขาอื่น ควรวางแผน packaging และเวลารับออเดอร์แยกตามสาขา")]
 imgs=[assets["q1"],assets["q2"],assets["q3"],assets["q4"],assets["q5"],assets["q6"],assets["q7"],assets["q8"],assets["q9"],assets["q10"],assets["q11"],assets["q12"]]
 for i,((q,text),img) in enumerate(zip(analysis,imgs),1):
     doc.add_heading(f"{q} ผลวิเคราะห์",2); add_img(img,6.1); para(text)
 
 doc.add_heading("7 ตรวจความพร้อมก่อนส่ง",1)
-table(["รายการ","สถานะล่าสุด","สิ่งที่ต้องทำก่อนส่งจริง"],[("Word report","ปรับปรุงแล้ว","กรอกชื่อและรหัสนักศึกษา; ตรวจชื่อสมาชิกทีม"),("SQL scripts","มีครบ","รัน 01_source_schema.sql, 02_source_data.sql, 03_dw_schema.sql และ analytics_queries.sql ใน MySQL"),("Apache Hop","มีครบ 7 pipelines + workflow","รัน workflow ให้ผ่านและเก็บ screenshot/log row counts"),("Power BI","มี PBIX และ PBIP project 12 หน้า","เปิด refresh model และ export screenshot ของแต่ละหน้า หากอาจารย์ต้องการภาพจาก Power BI โดยตรง"),("Submission package","ไฟล์อยู่ในโฟลเดอร์โครงการ","zip รายงาน, SQL, Hop project และ Power BI ตามรูปแบบที่อาจารย์กำหนด")],[1.5,1.8,3.2])
-para("หมายเหตุ: ตัวเลขในรายงานนี้คำนวณจากข้อมูล synthetic ที่สร้างด้วย seed 42 และควรตรวจซ้ำหลังรัน ETL บนฐานข้อมูลจริง หากมีการเปลี่ยน seed หรือแก้ข้อมูล ตัวเลขผลลัพธ์และบทวิเคราะห์ต้องอัปเดตตาม")
+table(["รายการ","สถานะล่าสุด","สิ่งที่ต้องทำก่อนส่งจริง"],[("Word report","ปรับปรุงแล้ว","กรอกชื่อและรหัสนักศึกษา; ตรวจชื่อสมาชิกทีม"),("SQL scripts","มีครบ","ได้รันครบและตรวจผลลัพธ์ Q1-Q12 แล้ว (ดู 5.1)"),("Apache Hop","รันผ่านครบ 7 pipelines (Upsert ลง coffee_dw, รันซ้ำได้)","เก็บ screenshot/log row counts จากเครื่องของผู้ส่ง"),("Power BI","มี PBIX และ PBIP project 12 หน้า","เปิด refresh model และ export screenshot ของแต่ละหน้า หากอาจารย์ต้องการภาพจาก Power BI โดยตรง"),("Submission package","ไฟล์อยู่ในโฟลเดอร์โครงการ","zip รายงาน, SQL, Hop project และ Power BI ตามรูปแบบที่อาจารย์กำหนด")],[1.5,1.8,3.2])
+para("หมายเหตุ: ตัวเลขในหัวข้อ 5.1 มาจากการรัน ETL และ SQL จริงบน coffee_dw ส่วนกราฟคำนวณจากข้อมูล synthetic seed 42 ชุดเดียวกัน หากมีการเปลี่ยน seed หรือแก้ข้อมูล ตัวเลขผลลัพธ์และบทวิเคราะห์ต้องอัปเดตตาม")
 
 doc.save(OUT)
 print(OUT)

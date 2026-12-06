@@ -1,0 +1,15 @@
+{
+  "engineRunConfiguration": {
+    "Local": {
+      "rowSetSize": "10000",
+      "safeModeEnabled": false,
+      "gatheringMetrics": false,
+      "sortingMetrics": false,
+      "feedbackSize": "50000",
+      "feedbackInRows": false,
+      "transactional": false
+    }
+  },
+  "defaultSelection": true,
+  "name": "local"
+}
