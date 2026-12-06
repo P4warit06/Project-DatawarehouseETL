@@ -120,7 +120,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "top10ProductLabel",
+        "name": "fTop10Product",
         "field": {
           "Column": {
             "Expression": {
@@ -128,65 +128,13 @@
                 "Entity": "coffee_dw dim_product"
               }
             },
-            "Property": "Product Label"
+            "Property": "Top 10 Product"
           }
         },
-        "type": "TopN",
+        "type": "Categorical",
         "filter": {
           "Version": 2,
           "From": [
-            {
-              "Name": "subquery",
-              "Expression": {
-                "Subquery": {
-                  "Query": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "d",
-                        "Entity": "coffee_dw dim_product",
-                        "Type": 0
-                      },
-                      {
-                        "Name": "f",
-                        "Entity": "coffee_dw fact_sales",
-                        "Type": 0
-                      }
-                    ],
-                    "Select": [
-                      {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "d"
-                            }
-                          },
-                          "Property": "Product Label"
-                        },
-                        "Name": "field"
-                      }
-                    ],
-                    "OrderBy": [
-                      {
-                        "Direction": 2,
-                        "Expression": {
-                          "Measure": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "f"
-                              }
-                            },
-                            "Property": "Units Sold"
-                          }
-                        }
-                      }
-                    ],
-                    "Top": 10
-                  }
-                }
-              },
-              "Type": 2
-            },
             {
               "Name": "d",
               "Entity": "coffee_dw dim_product",
@@ -205,15 +153,19 @@
                             "Source": "d"
                           }
                         },
-                        "Property": "Product Label"
+                        "Property": "Top 10 Product"
                       }
                     }
                   ],
-                  "Table": {
-                    "SourceRef": {
-                      "Source": "subquery"
-                    }
-                  }
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Yes'"
+                        }
+                      }
+                    ]
+                  ]
                 }
               }
             }

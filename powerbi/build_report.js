@@ -50,10 +50,10 @@ function updateModel() {
     s = s.replace(re, `$1\t\tsortByColumn: ${by}\n`);
     fs.writeFileSync(file, s);
   };
-  const addCalc = (file, name, expr, tag) => {
+  const addCalc = (file, name, expr, tag, type = 'string') => {
     let s = fs.readFileSync(file, 'utf8');
     if (s.includes(`column '${name}'`)) return;
-    const col = `\tcolumn '${name}' = ${expr}\n\t\tdataType: string\n\t\tlineageTag: ${tag}\n\t\tsummarizeBy: none\n\n\t\tannotation SummarizationSetBy = Automatic\n\n`;
+    const col = `\tcolumn '${name}' = ${expr}\n\t\tdataType: ${type}\n\t\tlineageTag: ${tag}\n\t\tsummarizeBy: none\n\n\t\tannotation SummarizationSetBy = Automatic\n\n`;
     s = s.replace(/\tpartition /, col + '\tpartition ');
     fs.writeFileSync(file, s);
   };
@@ -62,7 +62,11 @@ function updateModel() {
   addSort(dateFile, 'day_name', 'day_of_week');
   addCalc(dateFile, 'Day Type', `IF('${DATE}'[is_weekend] = "Y", "Weekend", "Weekday")`, '5b0c1d2e-0001-4a00-9000-00000000d001');
   addCalc(dateFile, 'Year Quarter', `'${DATE}'[year_no] & " Q" & '${DATE}'[quarter_no]`, '5b0c1d2e-0002-4a00-9000-00000000d002');
-  addCalc(path.join(tablesDir, `${PRODUCT}.tmdl`), 'Product Label', `'${PRODUCT}'[product_name] & " (" & '${PRODUCT}'[temperature] & ")"`, '5b0c1d2e-0003-4a00-9000-00000000d003');
+  const productFile = path.join(tablesDir, `${PRODUCT}.tmdl`);
+  // rank products by units sold (1 = best); used for the Q3 Top 10 page filter
+  addCalc(productFile, 'Units Rank', `RANKX(ALL('${PRODUCT}'), CALCULATE(SUM('${FACT}'[quantity])), , DESC, Dense)`, '5b0c1d2e-0004-4a00-9000-00000000d004', 'int64');
+  addCalc(productFile, 'Top 10 Product', `IF('${PRODUCT}'[Units Rank] <= 10, "Yes", "No")`, '5b0c1d2e-0005-4a00-9000-00000000d005');
+  addCalc(productFile, 'Product Label', `'${PRODUCT}'[product_name] & " (" & '${PRODUCT}'[temperature] & ")"`, '5b0c1d2e-0003-4a00-9000-00000000d003');
 }
 
 // ---------------------------------------------------------------- report helpers
@@ -109,38 +113,21 @@ function textbox(lines) {
   };
 }
 
-// Top N filter on a column, ranked by a fact measure
-function topN(table, col, measure, n) {
+// simple filter: column = text value (e.g. 'Top 10 Product' = "Yes")
+function equals(table, col, value) {
   return {
     filters: [{
-      name: `top${n}${col.replace(/\W/g, '')}`,
+      name: `f${col.replace(/\W/g, '')}`,
       field: { Column: { Expression: { SourceRef: { Entity: table } }, Property: col } },
-      type: 'TopN',
+      type: 'Categorical',
       filter: {
         Version: 2,
-        From: [
-          {
-            Name: 'subquery',
-            Expression: {
-              Subquery: {
-                Query: {
-                  Version: 2,
-                  From: [{ Name: 'd', Entity: table, Type: 0 }, { Name: 'f', Entity: FACT, Type: 0 }],
-                  Select: [{ Column: { Expression: { SourceRef: { Source: 'd' } }, Property: col }, Name: 'field' }],
-                  OrderBy: [{ Direction: 2, Expression: { Measure: { Expression: { SourceRef: { Source: 'f' } }, Property: measure } } }],
-                  Top: n,
-                },
-              },
-            },
-            Type: 2,
-          },
-          { Name: 'd', Entity: table, Type: 0 },
-        ],
+        From: [{ Name: 'd', Entity: table, Type: 0 }],
         Where: [{
           Condition: {
             In: {
               Expressions: [{ Column: { Expression: { SourceRef: { Source: 'd' } }, Property: col } }],
-              Table: { SourceRef: { Source: 'subquery' } },
+              Values: [[{ Literal: { Value: `'${value}'` } }]],
             },
           },
         }],
@@ -179,9 +166,9 @@ const PAGES = [
     q: 'Q3: สินค้า Top 10 ที่ขายดีที่สุด (จำนวนแก้ว และยอดเงิน)',
     a: 'Latte (Iced) ขายดีที่สุด 29,992 แก้ว / 2.18 ล้านบาท ตามด้วย Americano (Iced) 25,553 แก้ว และ Thai Tea (Iced) 20,793 แก้ว เมนูเย็นครอง Top 6 ควรเตรียมวัตถุดิบและโปรโมชันเน้นกลุ่มนี้',
     left: chart('clusteredBarChart', 'Top 10 products by units sold', { Category: [C(PRODUCT, 'Product Label')], Y: [M('Units Sold')] }, M('Units Sold')),
-    leftExtra: { filterConfig: topN(PRODUCT, 'Product Label', 'Units Sold', 10) },
+    leftExtra: { filterConfig: equals(PRODUCT, 'Top 10 Product', 'Yes') },
     right: chart('tableEx', 'Top 10 products: units and net sales', { Values: [C(PRODUCT, 'Product Label'), C(PRODUCT, 'category_name'), M('Units Sold'), M('Net Sales')] }, M('Units Sold')),
-    rightExtra: { filterConfig: topN(PRODUCT, 'Product Label', 'Units Sold', 10) },
+    rightExtra: { filterConfig: equals(PRODUCT, 'Top 10 Product', 'Yes') },
   },
   {
     id: 'bbq04analysis', label: 'Q4 Category margin',

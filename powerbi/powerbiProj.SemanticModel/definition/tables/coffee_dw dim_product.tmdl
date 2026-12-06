@@ -70,6 +70,20 @@ table 'coffee_dw dim_product'
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Units Rank' = RANKX(ALL('coffee_dw dim_product'), CALCULATE(SUM('coffee_dw fact_sales'[quantity])), , DESC, Dense)
+		dataType: int64
+		lineageTag: 5b0c1d2e-0004-4a00-9000-00000000d004
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Top 10 Product' = IF('coffee_dw dim_product'[Units Rank] <= 10, "Yes", "No")
+		dataType: string
+		lineageTag: 5b0c1d2e-0005-4a00-9000-00000000d005
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'coffee_dw dim_product' = m
 		mode: import
 		source =
