@@ -1,6 +1,0 @@
-2026/11/28 19:20:00 - Hop - Projects enabled
-2026/11/28 19:20:00 - Hop - Enabling project : 'default'
-2026/11/28 19:20:00 - Hop - Two-way password encoder initialized with plugin ID 'Hop' for project 'default'
-2026/11/28 19:20:00 - Hop - Project 'default' metadata folder: config/projects/default/metadata
-2026/11/28 19:20:01 - General - VFS namespace of Hop GUI 658032a4-9ccc-4290-a027-cc480fb47540 : named connections registered []
-2026/11/28 19:20:01 - General - Created a VFS namespace for Hop GUI 658032a4-9ccc-4290-a027-cc480fb47540, holding the named VFS connections of Multi Metadata Provider with 1 providers: JSON metadata in folder config/projects/default/metadata
