@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TMP = ROOT / "build" / "report-assets"
 TMP.mkdir(parents=True, exist_ok=True)
 OUT = ROOT / "report" / "Bean_Box_Coffee_DW_Report.docx"
+# Optional Power BI page screenshots (see report/powerbi_screenshots/README.md).
+SHOTS = ROOT / "report" / "powerbi_screenshots"
 
 BLUE = "#17365D"
 TEAL = "#2A9D8F"
@@ -416,8 +418,36 @@ table(["Q",T("SQL result","ผลลัพธ์จาก SQL")],[
 
 # ---------------------------------------------------------------- 6 Power BI
 h(1,"6 Power BI and Analysis","Power BI และบทวิเคราะห์")
-bi("The Power BI project has an Overview page and one analysis page for each question Q1-Q12, on a semantic model that imports the coffee_dw tables from MySQL. The charts below are built from the same data, with a business conclusion for each question.",
-   "Power BI project มีหน้า Overview และหน้า analysis สำหรับ Q1-Q12 บน semantic model ที่ดึงตาราง coffee_dw จาก MySQL กราฟด้านล่างสร้างจากข้อมูลชุดเดียวกัน พร้อมสรุปเชิงธุรกิจของแต่ละคำถาม")
+
+def shot(name, max_w=1800):
+    """Return a Power BI screenshot shrunk for the docx, or None if the user has not added it."""
+    for ext in (".png", ".jpg", ".jpeg"):
+        src = SHOTS / f"{name}{ext}"
+        if src.is_file():
+            with Image.open(src) as im:
+                im = im.convert("RGB")
+                if im.width > max_w:
+                    im = im.resize((max_w, round(im.height * max_w / im.width)), Image.LANCZOS)
+                out = TMP / f"pbi_{name}.png"
+                im.save(out, optimize=True)
+            return out
+    return None
+
+def caption(en, th):
+    p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = p.add_run(f"{en} | {th}"); r.italic = True; r.font.size = Pt(9); r.font.color.rgb = RGBColor(0x59, 0x59, 0x59)
+
+overview_shot = shot("overview")
+q_shots = [shot(f"q{i:02d}") for i in range(1, 13)]
+if any(q_shots) or overview_shot:
+    bi("The Power BI project has an Overview page and one analysis page for each question Q1-Q12, on a semantic model that imports the coffee_dw tables from MySQL. The figures below are screenshots of the Power BI pages, each followed by a business conclusion.",
+       "Power BI project มีหน้า Overview และหน้า analysis สำหรับ Q1-Q12 บน semantic model ที่ดึงตาราง coffee_dw จาก MySQL รูปด้านล่างเป็น screenshot จากหน้า Power BI แต่ละหน้า พร้อมสรุปเชิงธุรกิจ")
+else:
+    bi("The Power BI project has an Overview page and one analysis page for each question Q1-Q12, on a semantic model that imports the coffee_dw tables from MySQL. The charts below are built from the same data, with a business conclusion for each question.",
+       "Power BI project มีหน้า Overview และหน้า analysis สำหรับ Q1-Q12 บน semantic model ที่ดึงตาราง coffee_dw จาก MySQL กราฟด้านล่างสร้างจากข้อมูลชุดเดียวกัน พร้อมสรุปเชิงธุรกิจของแต่ละคำถาม")
+if overview_shot:
+    h(2,"Overview Dashboard","แดชบอร์ดภาพรวม"); add_img(overview_shot,6.3)
+    caption("Power BI page: Overview","หน้า Power BI: Overview")
 analysis=[
  ("Q1","Net sales were 8.28 million baht in 2025 against 7.09 million in 2024, up 16.69%, and profit grew 15.95%. Growth should keep the margin while sales expand.",
        "ปี 2025 มียอดขายสุทธิ 8.28 ล้านบาท เทียบกับ 7.09 ล้านบาทในปี 2024 เพิ่ม 16.69% และกำไรเพิ่ม 15.95% ควรใช้แผนเติบโตแบบรักษา margin ควบคู่กับการขยายยอดขาย"),
@@ -444,8 +474,13 @@ analysis=[
  ("Q12","Bang Na and Ladprao have a higher delivery share than the other stores. Plan packaging and order-taking time per store.",
         "Bang Na และ Ladprao มีสัดส่วน Delivery สูงกว่าสาขาอื่น ควรวางแผน packaging และเวลารับออเดอร์แยกตามสาขา")]
 imgs=[assets["q1"],assets["q2"],assets["q3"],assets["q4"],assets["q5"],assets["q6"],assets["q7"],assets["q8"],assets["q9"],assets["q10"],assets["q11"],assets["q12"]]
-for (q,en,th),img in zip(analysis,imgs):
-    h(2,f"{q} Analysis",f"ผลวิเคราะห์ {q}"); add_img(img,6.1); bi(en,th)
+for (q,en,th),img,pbi in zip(analysis,imgs,q_shots):
+    h(2,f"{q} Analysis",f"ผลวิเคราะห์ {q}")
+    if pbi:
+        add_img(pbi,6.3); caption(f"Power BI page: {q}",f"หน้า Power BI: {q}")
+    else:
+        add_img(img,6.1)
+    bi(en,th)
 
 # ---------------------------------------------------------------- 7 checklist
 h(1,"7 Pre-submission Checklist","ตรวจความพร้อมก่อนส่ง")
