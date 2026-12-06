@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q7: ลูกค้าจ่ายเงินช่องทางไหนมากที่สุด และสัดส่วนเปลี่ยนไปอย่างไรตามเวลา",
+                    "value": "Q7: Which payment method do customers use most, and how does the mix change over time?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

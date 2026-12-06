@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ovmonth",
   "position": {
-    "x": 230,
-    "y": 192,
-    "width": 620,
-    "height": 330,
-    "tabOrder": 7,
-    "z": 0
+    "x": 231.12605042016807,
+    "y": 223.8655462184874,
+    "z": 5000,
+    "height": 341.24369747899163,
+    "width": 619.56302521008411,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "coffee_dw dim_date.month_name",
-              "nativeQueryRef": "month_name"
+              "nativeQueryRef": "month_name",
+              "active": true
             }
           ]
         },
@@ -88,5 +89,51 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9d25e34ba379aae5cf52",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw dim_date"
+              }
+            },
+            "Property": "month_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6a5aab73c37479717b51",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Net Sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a3d58b3fb1526d4b5bfb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Profit"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

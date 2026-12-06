@@ -1,36 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "right",
   "position": {
     "x": 645,
     "y": 72,
-    "width": 615,
+    "z": 2000,
     "height": 470,
-    "tabOrder": 2,
-    "z": 0
+    "width": 615,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "coffee_dw dim_store"
-                    }
-                  },
-                  "Property": "store_name"
-                }
-              },
-              "queryRef": "coffee_dw dim_store.store_name",
-              "nativeQueryRef": "store_name"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -45,7 +27,27 @@
                 }
               },
               "queryRef": "coffee_dw fact_sales.channel",
-              "nativeQueryRef": "channel"
+              "nativeQueryRef": "channel",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "coffee_dw dim_store"
+                    }
+                  },
+                  "Property": "store_name"
+                }
+              },
+              "queryRef": "coffee_dw dim_store.store_name",
+              "nativeQueryRef": "store_name",
+              "active": true
             }
           ]
         },

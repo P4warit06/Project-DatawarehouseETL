@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q4: หมวดสินค้าไหนมีอัตรากำไร (margin %) สูงสุด",
+                    "value": "Q4: Which product category has the highest profit margin (%)?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q6: ลูกค้าสมาชิกแต่ละระดับ vs ลูกค้าทั่วไป ใช้จ่ายต่อบิลเฉลี่ยต่างกันเท่าไร",
+                    "value": "Q6: How does spend per bill differ between member tiers and non-members?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

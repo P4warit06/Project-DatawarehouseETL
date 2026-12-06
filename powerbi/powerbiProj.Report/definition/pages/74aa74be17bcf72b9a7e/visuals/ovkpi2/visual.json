@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ovkpi2",
   "position": {
-    "x": 270,
-    "y": 72,
-    "width": 240,
-    "height": 110,
-    "tabOrder": 2,
-    "z": 0
+    "x": 269.84873949579833,
+    "y": 72.605042016806721,
+    "z": 1000,
+    "height": 131.89915966386556,
+    "width": 239.59663865546219,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "card",
@@ -56,5 +56,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8b5dde39b1f851804d74",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Profit"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

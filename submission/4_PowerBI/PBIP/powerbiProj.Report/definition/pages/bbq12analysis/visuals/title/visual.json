@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q12: ยอดขายเดลิเวอรีเทียบหน้าร้าน แต่ละสาขาเป็นเท่าไร",
+                    "value": "Q12: How do delivery and walk-in sales compare in each store?",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "16pt"

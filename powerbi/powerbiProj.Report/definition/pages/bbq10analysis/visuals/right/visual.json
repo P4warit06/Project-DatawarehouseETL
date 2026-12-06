@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "right",
   "position": {
     "x": 645,
     "y": 72,
-    "width": 615,
+    "z": 2000,
     "height": 470,
-    "tabOrder": 2,
-    "z": 0
+    "width": 615,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "coffee_dw dim_date.season",
-              "nativeQueryRef": "season"
+              "nativeQueryRef": "season",
+              "active": true
             }
           ]
         },
