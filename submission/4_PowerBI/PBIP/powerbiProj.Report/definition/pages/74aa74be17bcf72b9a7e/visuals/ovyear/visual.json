@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ovyear",
   "position": {
-    "x": 20,
-    "y": 192,
-    "width": 200,
+    "x": 20.425531914893618,
+    "y": 229.54407294832828,
+    "z": 0,
     "height": 330,
-    "tabOrder": 6,
-    "z": 0
+    "width": 200,
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "slicer",
@@ -27,11 +27,27 @@
                 }
               },
               "queryRef": "coffee_dw dim_date.year_no",
-              "nativeQueryRef": "year_no"
+              "nativeQueryRef": "year_no",
+              "active": true
             }
           ]
         }
       }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -55,21 +71,24 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
-    "objects": {
-      "data": [
-        {
-          "properties": {
-            "mode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Basic'"
-                }
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fdc4adf126acce36d622",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw dim_date"
               }
-            }
+            },
+            "Property": "year_no"
           }
-        }
-      ]
-    }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ovstore",
   "position": {
-    "x": 860,
-    "y": 192,
-    "width": 400,
+    "x": 859.81762917933133,
+    "y": 229.54407294832828,
+    "z": 0,
     "height": 330,
-    "tabOrder": 8,
-    "z": 0
+    "width": 400,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "coffee_dw dim_store.store_name",
-              "nativeQueryRef": "store_name"
+              "nativeQueryRef": "store_name",
+              "active": true
             }
           ]
         },
@@ -92,5 +93,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2a56864903cde47ac867",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw dim_store"
+              }
+            },
+            "Property": "store_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5f0d462ed5820ce227cc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Net Sales"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

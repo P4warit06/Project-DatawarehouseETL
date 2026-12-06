@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "answer",
   "position": {
     "x": 20,
     "y": 552,
-    "width": 1240,
+    "z": 0,
     "height": 160,
-    "tabOrder": 3,
-    "z": 0
+    "width": 1240,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": " Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "Tea มี margin สูงสุด 69.47% ใกล้เคียง Non-Coffee 69.31% Coffee 68.54% แต่ทำยอดเงินมากที่สุด 8.50 ล้านบาท Snack ต่ำสุด 54.43% ควรใช้ Tea/Non-Coffee ทำ bundle เพิ่มกำไร",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "answer",
   "position": {
     "x": 20,
     "y": 552,
-    "width": 1240,
+    "z": 0,
     "height": 160,
-    "tabOrder": 3,
-    "z": 0
+    "width": 1240,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": " Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -30,9 +30,18 @@
               {
                 "textRuns": [
                   {
-                    "value": "Siam สูงสุด 4.43 ล้านบาท (กำไร 2.97 ล้าน) ตามด้วย Silom 3.69 ล้าน Bang Na ต่ำสุด 1.55 ล้าน (เปิด มิ.ย. 2024) margin ทุกสาขาราว 67% จึงต่างกันที่ปริมาณขาย ไม่ใช่ราคา/ต้นทุน",
+                    "value": "Siam สูงสุด 4.43 ล้านบาท (กำไร 2.97 ล้าน) ตามด้วย Silom 3.69 ล้าน Bang Na ต่ำสุด 1.55 ล้าน",
                     "textStyle": {
-                      "fontWeight": "normal",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " (เปิด มิ.ย. 2024) margin ทุกสาขาราว 67% ต่างกันที่ปริมาณขาย ไม่ใช่ราคา/ต้นทุน",
+                    "textStyle": {
                       "fontSize": "11pt"
                     }
                   }

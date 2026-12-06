@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "answer",
   "position": {
-    "x": 20,
-    "y": 552,
-    "width": 1240,
-    "height": 160,
-    "tabOrder": 3,
-    "z": 0
+    "x": 27.23404255319149,
+    "y": 550.516717325228,
+    "z": 0,
+    "height": 161.45896656534956,
+    "width": 1232.3404255319149,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": " Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "ยอดขายเฉลี่ยต่อวัน (weekday → weekend): Ari 3,539 → 5,749 และ Siam 5,823 → 6,653 ขายดีวันหยุด, Silom 5,969 → 2,750 ตกครึ่งในวันหยุด (ย่านสำนักงาน), Ladprao และ Bang Na ใกล้เคียงกัน",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

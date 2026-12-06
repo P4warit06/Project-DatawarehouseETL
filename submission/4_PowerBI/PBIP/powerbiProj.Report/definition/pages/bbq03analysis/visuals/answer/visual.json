@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "answer",
   "position": {
     "x": 20,
     "y": 552,
-    "width": 1240,
+    "z": 0,
     "height": 160,
-    "tabOrder": 3,
-    "z": 0
+    "width": 1240,
+    "tabOrder": 3
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "คำตอบ / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "Latte (Iced) ขายดีที่สุด 29,992 แก้ว / 2.18 ล้านบาท ตามด้วย Americano (Iced) 25,553 แก้ว และ Thai Tea (Iced) 20,793 แก้ว เมนูเย็นครอง Top 6 ควรเตรียมวัตถุดิบและโปรโมชันเน้นกลุ่มนี้",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }
