@@ -128,7 +128,7 @@ table 'coffee_dw fact_sales'
 		dataType: int64
 		formatString: 0
 		lineageTag: eb1a064f-c018-4fe5-a2ce-b3fc26539a5c
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: order_hour
 
 		annotation SummarizationSetBy = Automatic
@@ -145,7 +145,7 @@ table 'coffee_dw fact_sales'
 		dataType: int64
 		formatString: 0
 		lineageTag: adbb13d1-332b-4fbe-b558-f278b9bf92ab
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: quantity
 
 		annotation SummarizationSetBy = Automatic
@@ -209,6 +209,13 @@ table 'coffee_dw fact_sales'
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Order Hour' = FORMAT('coffee_dw fact_sales'[order_hour], "00") & ":00"
+		dataType: string
+		lineageTag: 5b0c1d2e-0006-4a00-9000-00000000d006
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
 
 	partition 'coffee_dw fact_sales' = m
 		mode: import
