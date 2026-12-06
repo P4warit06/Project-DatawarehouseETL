@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "right",
   "position": {
     "x": 645,
     "y": 72,
-    "width": 615,
+    "z": 2000,
     "height": 470,
-    "tabOrder": 2,
-    "z": 0
+    "width": 615,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "tableEx",
@@ -112,5 +112,79 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "52556390558537d71725",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw dim_date"
+              }
+            },
+            "Property": "year_no"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "339495c85d9f23546367",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Net Sales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1c2c7a3cf73961608414",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Profit"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6f30e913f716e5f6f2be",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Sales YoY %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "34f318fefc7da614ecf2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "coffee_dw fact_sales"
+              }
+            },
+            "Property": "Profit YoY %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "left",
   "position": {
     "x": 20,
     "y": 72,
-    "width": 615,
+    "z": 1000,
     "height": 470,
-    "tabOrder": 1,
-    "z": 0
+    "width": 615,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "coffee_dw dim_product.category_name",
-              "nativeQueryRef": "category_name"
+              "nativeQueryRef": "category_name",
+              "active": true
             }
           ]
         },
