@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 75.421244585246555
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 907.56897650913345,
+            "y": 133.24419876726893
+          },
+          "nodeIndex": "coffee_dw dim_customer",
+          "nodeLineageTag": "df574018-6e34-4e7b-89e8-04c98b790236",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 7,
+            "y": 261.25735534769888
+          },
+          "nodeIndex": "coffee_dw dim_date",
+          "nodeLineageTag": "30f22cd8-7442-4538-94d9-d617b46e9afd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 237.59225536592453,
+            "y": 0
+          },
+          "nodeIndex": "coffee_dw dim_employee",
+          "nodeLineageTag": "2055a7db-9f80-4471-b008-86cbc09db4f6",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 251.38451103147861,
+            "y": 687.45118602802916
+          },
+          "nodeIndex": "coffee_dw dim_payment",
+          "nodeLineageTag": "f11413ac-68f2-404b-b333-78d26f57de7f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 617.69145370972535,
+            "y": 0
+          },
+          "nodeIndex": "coffee_dw dim_product",
+          "nodeLineageTag": "381e885d-bf66-45b3-8e83-1899f02f1f0b",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 653.92809383462009,
+            "y": 662.4311123700038
+          },
+          "nodeIndex": "coffee_dw dim_store",
+          "nodeLineageTag": "0093d2dc-e865-4c07-b2cd-e0b88cfa77c4",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 444.37925414593087,
+            "y": 322.23197495447494
+          },
+          "nodeIndex": "coffee_dw fact_sales",
+          "nodeLineageTag": "3b59bcfd-3a71-4fce-a8dc-940880c957da",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 79.553182037699813,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

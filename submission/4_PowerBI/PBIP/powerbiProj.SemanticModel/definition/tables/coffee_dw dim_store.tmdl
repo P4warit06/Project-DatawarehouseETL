@@ -1,0 +1,72 @@
+table 'coffee_dw dim_store'
+	lineageTag: 0093d2dc-e865-4c07-b2cd-e0b88cfa77c4
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fdbd09a-9e33-48e4-9c2d-afca03687239
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d4fc06a7-dbc0-4e94-8ef2-58a090d8275b
+		summarizeBy: sum
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: e49108ad-4879-4a04-bff2-61556f790199
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: dc4e29c2-4ef1-41ad-bbe6-a67e4bb75a38
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column province
+		dataType: string
+		lineageTag: a5e10e1a-074a-43b1-a145-98107701a313
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7c8a6209-8134-4ea6-8540-f99cb8f0518d
+		summarizeBy: none
+		sourceColumn: open_date
+
+		variation Variation
+			isDefault
+			relationship: 3f3d35af-9752-4ace-a447-be968518f433
+			defaultHierarchy: LocalDateTable_74263600-694f-45e6-9905-d2032559ea00.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'coffee_dw dim_store' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_dim_store = Source{[Schema="coffee_dw",Item="dim_store"]}[Data]
+				in
+				    coffee_dw_dim_store
+
+	annotation PBI_ResultType = Table
+

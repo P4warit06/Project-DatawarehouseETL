@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "74aa74be17bcf72b9a7e",
+    "bbq01analysis",
+    "bbq02analysis",
+    "bbq03analysis",
+    "bbq04analysis",
+    "bbq05analysis",
+    "bbq06analysis",
+    "bbq07analysis",
+    "bbq08analysis",
+    "bbq09analysis",
+    "bbq10analysis",
+    "bbq11analysis",
+    "bbq12analysis"
+  ],
+  "activePageName": "bbq01analysis"
+}

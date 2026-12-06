@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: th-TH
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["coffee_dw dim_customer","coffee_dw dim_date","coffee_dw dim_employee","coffee_dw dim_payment","coffee_dw dim_product","coffee_dw fact_sales","coffee_dw dim_store"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'coffee_dw dim_customer'
+ref table DateTableTemplate_7349a556-f2a0-421a-85cb-03bd816f5be5
+ref table LocalDateTable_8f80ca7f-c56d-4a6e-9e13-5245ae2e0c8e
+ref table LocalDateTable_2aaa72ff-f137-4467-b0d3-553b784f052c
+ref table 'coffee_dw dim_date'
+ref table LocalDateTable_36aec68b-604a-481b-a31c-c5bb971f5fe8
+ref table 'coffee_dw dim_employee'
+ref table LocalDateTable_fbac5e98-38b9-4c6a-814a-72fc32fe66ba
+ref table 'coffee_dw dim_payment'
+ref table 'coffee_dw dim_product'
+ref table 'coffee_dw fact_sales'
+ref table 'coffee_dw dim_store'
+ref table LocalDateTable_74263600-694f-45e6-9905-d2032559ea00
+
+ref cultureInfo en-US
+

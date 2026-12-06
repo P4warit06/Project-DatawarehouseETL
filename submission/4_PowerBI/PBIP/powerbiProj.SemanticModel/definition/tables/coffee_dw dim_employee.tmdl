@@ -1,0 +1,72 @@
+table 'coffee_dw dim_employee'
+	lineageTag: 2055a7db-9f80-4471-b008-86cbc09db4f6
+
+	column employee_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 073cf8b7-985d-41f1-a63a-260fcaf20241
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6feabbc6-c98e-4d5d-b6d2-7b2fa2469acf
+		summarizeBy: sum
+		sourceColumn: employee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: eda99be9-3937-4084-b588-36dd341c5155
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: 84f8d759-9a94-468c-bc2d-dacf3563ff39
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 678f7d6d-8254-4c50-b20d-e85237bace39
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c310114-d700-426e-bca6-19393243ebd6
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: 5c3b27d5-dc07-4242-9eaf-1065fc736897
+			defaultHierarchy: LocalDateTable_fbac5e98-38b9-4c6a-814a-72fc32fe66ba.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'coffee_dw dim_employee' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_dim_employee = Source{[Schema="coffee_dw",Item="dim_employee"]}[Data]
+				in
+				    coffee_dw_dim_employee
+
+	annotation PBI_ResultType = Table
+
