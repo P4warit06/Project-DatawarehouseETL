@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "answer",
+  "position": {
+    "x": 20,
+    "y": 552,
+    "width": 1240,
+    "height": 160,
+    "tabOrder": 3,
+    "z": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "คำตอบ / Insight",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ยอดเฉลี่ยต่อบิล: Platinum 187.00 บาท สูงสุด, Non-member 138.47, Silver 131.85, Gold 124.17 Gold ต่ำกว่า Non-member จึงควรออกแบบสิทธิประโยชน์ที่กระตุ้นการซื้อเพิ่มต่อบิลสำหรับ Silver/Gold",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

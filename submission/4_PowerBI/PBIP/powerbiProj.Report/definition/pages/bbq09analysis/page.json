@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "bbq09analysis",
-  "displayName": "Q9 Weekday and weekend",
+  "displayName": "Q9 Weekday vs weekend",
   "displayOption": "FitToPage",
   "width": 1280,
   "height": 720

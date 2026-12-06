@@ -37,6 +37,7 @@ table 'coffee_dw dim_date'
 
 	column day_name
 		dataType: string
+		sortByColumn: day_of_week
 		lineageTag: 0a99859d-7e91-4a00-9d52-2134f203eaaf
 		summarizeBy: none
 		sourceColumn: day_name
@@ -80,6 +81,7 @@ table 'coffee_dw dim_date'
 
 	column month_name
 		dataType: string
+		sortByColumn: month_no
 		lineageTag: e8fe78ec-badd-41a7-a340-c824d90c1a0e
 		summarizeBy: none
 		sourceColumn: month_name
@@ -109,6 +111,20 @@ table 'coffee_dw dim_date'
 		lineageTag: c646243c-3fd6-4aef-b9a0-9dd5ad0edadb
 		summarizeBy: none
 		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Type' = IF('coffee_dw dim_date'[is_weekend] = "Y", "Weekend", "Weekday")
+		dataType: string
+		lineageTag: 5b0c1d2e-0001-4a00-9000-00000000d001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Quarter' = 'coffee_dw dim_date'[year_no] & " Q" & 'coffee_dw dim_date'[quarter_no]
+		dataType: string
+		lineageTag: 5b0c1d2e-0002-4a00-9000-00000000d002
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 
