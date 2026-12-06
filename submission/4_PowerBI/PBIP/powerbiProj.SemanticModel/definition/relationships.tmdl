@@ -1,0 +1,61 @@
+relationship 79491193-dd6c-4318-93c6-8d463222f374
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'coffee_dw dim_customer'.birth_date
+	toColumn: LocalDateTable_8f80ca7f-c56d-4a6e-9e13-5245ae2e0c8e.Date
+
+relationship 7cb7712c-9f3e-48a5-9ffe-12edb6cacb45
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'coffee_dw dim_customer'.join_date
+	toColumn: LocalDateTable_2aaa72ff-f137-4467-b0d3-553b784f052c.Date
+
+relationship 71b46986-d795-46ce-a1d5-5080e798dd4f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'coffee_dw dim_date'.full_date
+	toColumn: LocalDateTable_36aec68b-604a-481b-a31c-c5bb971f5fe8.Date
+
+relationship 5c3b27d5-dc07-4242-9eaf-1065fc736897
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'coffee_dw dim_employee'.hire_date
+	toColumn: LocalDateTable_fbac5e98-38b9-4c6a-814a-72fc32fe66ba.Date
+
+relationship 3f3d35af-9752-4ace-a447-be968518f433
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'coffee_dw dim_store'.open_date
+	toColumn: LocalDateTable_74263600-694f-45e6-9905-d2032559ea00.Date
+
+relationship 74e354dd-3852-4c56-935b-0b31e3817f64
+	fromColumn: 'coffee_dw fact_sales'.customer_key
+	toColumn: 'coffee_dw dim_customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3bedba74-8786-43b6-b682-e34b9c63d1c4
+	fromColumn: 'coffee_dw fact_sales'.date_key
+	toColumn: 'coffee_dw dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship b3151ff0-ebcc-4c9f-95d2-0426c0e8510f
+	fromColumn: 'coffee_dw fact_sales'.employee_key
+	toColumn: 'coffee_dw dim_employee'.employee_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship d385d6f3-2fdc-4922-91f5-8d6e06348ca6
+	fromColumn: 'coffee_dw fact_sales'.payment_key
+	toColumn: 'coffee_dw dim_payment'.payment_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 81e4d0bb-3104-41a8-9bb9-6cfdac05d2e0
+	fromColumn: 'coffee_dw fact_sales'.product_key
+	toColumn: 'coffee_dw dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5f965c20-ff2f-433a-b98e-cb43c6a1f945
+	fromColumn: 'coffee_dw fact_sales'.store_key
+	toColumn: 'coffee_dw dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+

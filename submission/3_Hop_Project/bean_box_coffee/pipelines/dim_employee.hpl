@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pipeline>
+  <info>
+    <name>dim_employee</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Load dim_employee from coffee_src.employees joined with stores (SCD Type 1)</description>
+    <extended_description/>
+    <pipeline_version/>
+    <pipeline_type>Normal</pipeline_type>
+    <parameters/>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/11/28 19:52:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/11/28 19:52:00.000</modified_date>
+    <key_for_session_key>H4sIAAAAAAAAAAMAAAAAAAAAAAA=</key_for_session_key>
+    <is_key_private>N</is_key_private>
+  </info>
+  <notepads/>
+  <order>
+    <hop>
+      <from>Read employees + stores</from>
+      <to>Upsert dim_employee</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Read employees + stores</from>
+      <to>Save dim_employee.sql</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Read employees + stores</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>N</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_src</connection>
+    <sql>SELECT
+  e.employee_id,
+  CONCAT(e.first_name, ' ', e.last_name) AS full_name,
+  e.position,
+  s.store_name,
+  e.hire_date
+FROM employees e
+INNER JOIN stores s ON e.store_id = s.store_id;</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <attributes/>
+    <GUI>
+      <xloc>144</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Upsert dim_employee</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_dw</connection>
+    <commit>100</commit>
+    <update_bypassed>N</update_bypassed>
+    <lookup>
+      <schema/>
+      <table>dim_employee</table>
+      <key>
+        <name>employee_id</name>
+        <field>employee_id</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>employee_id</name>
+        <rename>employee_id</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>full_name</name>
+        <rename>full_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>position</name>
+        <rename>position</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>store_name</name>
+        <rename>store_name</rename>
+        <update>Y</update>
+      </value>
+      <value>
+        <name>hire_date</name>
+        <rename>hire_date</rename>
+        <update>Y</update>
+      </value>
+    </lookup>
+    <attributes/>
+    <GUI>
+      <xloc>384</xloc>
+      <yloc>128</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Save dim_employee.sql</name>
+    <type>SQLFileOutput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <custom_distribution/>
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name/>
+    </partitioning>
+    <connection>coffee_dw</connection>
+    <schema/>
+    <table>dim_employee</table>
+    <truncate>N</truncate>
+    <create>N</create>
+    <encoding>UTF-8</encoding>
+    <dateformat>yyyy-MM-dd</dateformat>
+    <AddToResult>N</AddToResult>
+    <StartNewLine>Y</StartNewLine>
+    <file>
+      <name>${PROJECT_HOME}/output/dim_employee</name>
+      <extension>sql</extension>
+      <append>N</append>
+      <split>N</split>
+      <haspartno>N</haspartno>
+      <add_date>N</add_date>
+      <add_time>N</add_time>
+      <splitevery>0</splitevery>
+      <create_parent_folder>Y</create_parent_folder>
+      <DoNotOpenNewFileInit>Y</DoNotOpenNewFileInit>
+    </file>
+    <attributes/>
+    <GUI>
+      <xloc>368</xloc>
+      <yloc>240</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling/>
+  <attributes/>
+</pipeline>

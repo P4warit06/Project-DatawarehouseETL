@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "bbvisual09",
+  "position": {
+    "x": 50,
+    "y": 50,
+    "z": 0,
+    "width": 1180,
+    "height": 620,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "coffee_dw dim_date"
+                    }
+                  },
+                  "Property": "is_weekend"
+                }
+              },
+              "queryRef": "coffee_dw dim_date.is_weekend",
+              "nativeQueryRef": "is_weekend"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "coffee_dw fact_sales"
+                    }
+                  },
+                  "Property": "Sales per Active Day"
+                }
+              },
+              "queryRef": "coffee_dw fact_sales.Sales per Active Day",
+              "nativeQueryRef": "Sales per Active Day"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

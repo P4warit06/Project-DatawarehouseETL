@@ -1,0 +1,96 @@
+table 'coffee_dw dim_customer'
+	lineageTag: df574018-6e34-4e7b-89e8-04c98b790236
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 85c77d39-0436-4e65-a95c-1c21533c8d55
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bdc32644-cacc-4484-bffe-857252c93a65
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: c0f589f9-d103-4fff-89f9-8e03e3ea277d
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 6a50fd08-b211-4dc7-b6ad-729a4b348d46
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column birth_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 52e23a34-360d-4341-b8f1-e87c683a48b3
+		summarizeBy: none
+		sourceColumn: birth_date
+
+		variation Variation
+			isDefault
+			relationship: 79491193-dd6c-4318-93c6-8d463222f374
+			defaultHierarchy: LocalDateTable_8f80ca7f-c56d-4a6e-9e13-5245ae2e0c8e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column age_group
+		dataType: string
+		lineageTag: 039fd083-966d-4966-93a7-27bea2fcd8a3
+		summarizeBy: none
+		sourceColumn: age_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_tier
+		dataType: string
+		lineageTag: a96bb6f6-b421-49b7-a817-870365e258ef
+		summarizeBy: none
+		sourceColumn: member_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d16f76f5-ca5e-45be-894f-7034b00c71c0
+		summarizeBy: none
+		sourceColumn: join_date
+
+		variation Variation
+			isDefault
+			relationship: 7cb7712c-9f3e-48a5-9ffe-12edb6cacb45
+			defaultHierarchy: LocalDateTable_2aaa72ff-f137-4467-b0d3-553b784f052c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'coffee_dw dim_customer' = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost", "coffee_dw", [ReturnSingleDatabase=true]),
+				    coffee_dw_dim_customer = Source{[Schema="coffee_dw",Item="dim_customer"]}[Data]
+				in
+				    coffee_dw_dim_customer
+
+	annotation PBI_ResultType = Table
+
