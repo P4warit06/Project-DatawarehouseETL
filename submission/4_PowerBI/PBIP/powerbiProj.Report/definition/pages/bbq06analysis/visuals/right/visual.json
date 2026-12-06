@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "right",
   "position": {
     "x": 645,
     "y": 72,
-    "z": 0,
-    "height": 470,
     "width": 615,
-    "tabOrder": 2
+    "height": 470,
+    "tabOrder": 2,
+    "z": 0
   },
   "visual": {
     "visualType": "tableEx",
@@ -116,65 +116,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "dc8623e6447fdc687b69",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw dim_customer"
-              }
-            },
-            "Property": "member_tier"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ea56984f20589ee7b0e5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw fact_sales"
-              }
-            },
-            "Property": "Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0f06a85c6bba8373d12b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw fact_sales"
-              }
-            },
-            "Property": "Net Sales"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "16ee2e5132fddf1b8920",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw fact_sales"
-              }
-            },
-            "Property": "Average Ticket"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

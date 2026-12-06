@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "right",
   "position": {
     "x": 645,
     "y": 72,
-    "z": 0,
-    "height": 470,
     "width": 615,
-    "tabOrder": 2
+    "height": 470,
+    "tabOrder": 2,
+    "z": 0
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "coffee_dw dim_payment.method_name",
-              "nativeQueryRef": "method_name",
-              "active": true
+              "nativeQueryRef": "method_name"
             }
           ]
         },
@@ -93,37 +92,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ef7277f71c1ab84b36e9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw dim_payment"
-              }
-            },
-            "Property": "method_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7dc8fd929e443f8680c8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "coffee_dw fact_sales"
-              }
-            },
-            "Property": "Net Sales"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

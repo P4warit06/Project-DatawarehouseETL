@@ -37,10 +37,10 @@ table 'coffee_dw dim_date'
 
 	column day_name
 		dataType: string
+		sortByColumn: day_of_week
 		lineageTag: 0a99859d-7e91-4a00-9d52-2134f203eaaf
 		summarizeBy: none
 		sourceColumn: day_name
-		sortByColumn: day_of_week
 
 		annotation SummarizationSetBy = Automatic
 
@@ -81,10 +81,10 @@ table 'coffee_dw dim_date'
 
 	column month_name
 		dataType: string
+		sortByColumn: month_no
 		lineageTag: e8fe78ec-badd-41a7-a340-c824d90c1a0e
 		summarizeBy: none
 		sourceColumn: month_name
-		sortByColumn: month_no
 
 		annotation SummarizationSetBy = Automatic
 
