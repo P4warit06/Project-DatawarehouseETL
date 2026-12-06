@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Answer / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "Average daily sales (weekday → weekend): Ari 3,539 → 5,749 and Siam 5,823 → 6,653 sell more at weekends; Silom 5,969 → 2,750 falls by half at weekends (office area); Ladprao and Bang Na are about the same.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

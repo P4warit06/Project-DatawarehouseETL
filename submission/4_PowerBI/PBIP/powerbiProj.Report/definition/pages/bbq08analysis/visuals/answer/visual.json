@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Answer / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "Top seller in each store: Siam – Pim Chaiyo 1.48M, Silom – Tanawat Saelim 1.23M, Ladprao – Nattapong Kaewmanee 0.89M, Ari – Anan Suksawat 0.86M, Bang Na – Boon Boonma 0.52M baht.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

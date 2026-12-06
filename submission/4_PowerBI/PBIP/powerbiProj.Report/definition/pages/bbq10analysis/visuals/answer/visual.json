@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Answer / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "Iced drinks outsell hot drinks every month, peaking in summer (Apr 2025: 8,551 cups). Hot drinks rise in winter (Dec 2025: 3,456 cups). Adjust ice stock and the hot menu by season.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }
