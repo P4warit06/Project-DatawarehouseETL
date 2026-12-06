@@ -15,4 +15,4 @@ Due: 16 Dec 2569 (2026), 23:59. Files below match the 4 items the assignment ask
    (your MySQL password; DB password is not stored in the files). Run `load_coffee_dw.hwf`.
 3. Run `04_analytics_queries.sql` against `coffee_dw`.
 4. Open `4_PowerBI/PBIP/powerbiProj.pbip` in Power BI Desktop, Refresh (MySQL `localhost`, `coffee_dw`),
-   then File → Save as → `4_PowerBI/Bean_Box_Coffee_Report.pbix` (replaces the old one).
+   then File → Save as → `4_PowerBI/Bean_Box_Coffee_Report.pbix`.
