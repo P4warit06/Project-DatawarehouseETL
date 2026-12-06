@@ -62,6 +62,12 @@ function updateModel() {
   addSort(dateFile, 'day_name', 'day_of_week');
   addCalc(dateFile, 'Day Type', `IF('${DATE}'[is_weekend] = "Y", "Weekend", "Weekday")`, '5b0c1d2e-0001-4a00-9000-00000000d001');
   addCalc(dateFile, 'Year Quarter', `'${DATE}'[year_no] & " Q" & '${DATE}'[quarter_no]`, '5b0c1d2e-0002-4a00-9000-00000000d002');
+  // fact: order_hour is an attribute (never summed); text hour label for the Q5 axis
+  const factTmdl = path.join(tablesDir, `${FACT}.tmdl`);
+  let ft = fs.readFileSync(factTmdl, 'utf8');
+  ft = ft.replace(/(\tcolumn order_hour\n[\s\S]*?\t\tsummarizeBy: )sum/, '$1none');
+  fs.writeFileSync(factTmdl, ft);
+  addCalc(factTmdl, 'Order Hour', `FORMAT('${FACT}'[order_hour], "00") & ":00"`, '5b0c1d2e-0006-4a00-9000-00000000d006');
   const productFile = path.join(tablesDir, `${PRODUCT}.tmdl`);
   // rank products by units sold (1 = best); used for the Q3 Top 10 page filter
   addCalc(productFile, 'Units Rank', `RANKX(ALL('${PRODUCT}'), CALCULATE(SUM('${FACT}'[quantity])), , DESC, Dense)`, '5b0c1d2e-0004-4a00-9000-00000000d004', 'int64');
@@ -181,7 +187,7 @@ const PAGES = [
     id: 'bbq05analysis', label: 'Q5 Busy hours & days',
     q: 'Q5: ช่วงเวลาไหนของวัน และวันไหนของสัปดาห์ขายดีที่สุด (ใช้จัดกะพนักงาน)',
     a: '08:00 เป็นชั่วโมงขายดีที่สุดทุกวัน (จันทร์ 08:00 สูงสุด 300,474 บาท) มี peak รอง 12:00-13:00 หลัง 18:00 ยอดลดลงชัด ควรจัดพนักงานเต็มกะช่วง 07:00-09:00 และ 12:00-13:00',
-    left: chart('clusteredColumnChart', 'Orders by hour of day', { Category: [C(FACT, 'order_hour')], Y: [M('Orders')] }, C(FACT, 'order_hour'), false),
+    left: chart('clusteredColumnChart', 'Orders by hour of day', { Category: [C(FACT, 'Order Hour')], Y: [M('Orders')] }, C(FACT, 'Order Hour'), false),
     right: chart('pivotTable', 'Net Sales by day of week x hour', { Rows: [C(DATE, 'day_name')], Columns: [C(FACT, 'order_hour')], Values: [M('Net Sales')] }),
   },
   {

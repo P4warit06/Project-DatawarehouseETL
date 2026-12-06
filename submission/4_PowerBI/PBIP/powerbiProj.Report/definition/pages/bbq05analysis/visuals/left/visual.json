@@ -23,11 +23,11 @@
                       "Entity": "coffee_dw fact_sales"
                     }
                   },
-                  "Property": "order_hour"
+                  "Property": "Order Hour"
                 }
               },
-              "queryRef": "coffee_dw fact_sales.order_hour",
-              "nativeQueryRef": "order_hour"
+              "queryRef": "coffee_dw fact_sales.Order Hour",
+              "nativeQueryRef": "Order Hour"
             }
           ]
         },
@@ -60,7 +60,7 @@
                     "Entity": "coffee_dw fact_sales"
                   }
                 },
-                "Property": "order_hour"
+                "Property": "Order Hour"
               }
             },
             "direction": "Ascending"
