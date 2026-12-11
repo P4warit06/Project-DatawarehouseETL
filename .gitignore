@@ -28,3 +28,6 @@ node_modules/
 # Secrets
 .env
 *.env
+
+# Hop auto-exported metadata (may hold connection details)
+**/bean_box_coffee/metadata.json

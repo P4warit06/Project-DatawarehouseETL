@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Answer / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "All 8 age and gender groups rank Coffee 1st and Tea 2nd. Use Coffee as the main product of member campaigns and Tea as the cross-sell (Unknown = non-member walk-in customers).",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

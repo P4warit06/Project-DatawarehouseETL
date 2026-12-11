@@ -25,10 +25,10 @@ table 'coffee_dw fact_sales'
 	measure 'Sales per Active Day' = DIVIDE([Net Sales], CALCULATE(DISTINCTCOUNT('coffee_dw fact_sales'[date_key])))
 		formatString: #,0.00
 
-	measure 'Net Sales LY' = VAR y = MAX('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Net Sales], 'coffee_dw dim_date'[year_no] = y - 1)
+	measure 'Net Sales LY' = IF(HASONEVALUE('coffee_dw dim_date'[year_no]), VAR y = VALUES('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Net Sales], 'coffee_dw dim_date'[year_no] = y - 1))
 		formatString: #,0.00
 
-	measure 'Profit LY' = VAR y = MAX('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Profit], 'coffee_dw dim_date'[year_no] = y - 1)
+	measure 'Profit LY' = IF(HASONEVALUE('coffee_dw dim_date'[year_no]), VAR y = VALUES('coffee_dw dim_date'[year_no]) RETURN CALCULATE([Profit], 'coffee_dw dim_date'[year_no] = y - 1))
 		formatString: #,0.00
 
 	measure 'Sales YoY %' = DIVIDE([Net Sales] - [Net Sales LY], [Net Sales LY])

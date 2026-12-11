@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Answer / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "Walk-in is the main channel at 65–90% of sales. Delivery share is highest at Bang Na (35.1%) and Ladprao (29.7%) and lowest at Silom (10.4%). Plan packaging and delivery order staff per store.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Answer / Insight",
+                    "value": "Insight",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "12pt"
@@ -32,7 +32,6 @@
                   {
                     "value": "PromptPay QR has the most sales, 5.01M baht, and its share grew from 26.0% (Q1 2024) to 40.1% (Q4 2025), while cash fell from 27.2% to 13.0%. Customers are clearly moving to digital payment.",
                     "textStyle": {
-                      "fontWeight": "normal",
                       "fontSize": "11pt"
                     }
                   }
